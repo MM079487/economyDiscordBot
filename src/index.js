@@ -12,7 +12,7 @@ const client = new DiscordBot();
 
 module.exports = client;
 
-client.connect();
+client.connectAttemp();
 
 process.on('unhandledRejection', console.error);
 process.on('uncaughtException', console.error);

@@ -7,6 +7,7 @@ const ComponentsHandler = require("./handler/ComponentsHandler");
 const ComponentsListener = require("./handler/ComponentsListener");
 const EventsHandler = require("./handler/EventsHandler");
 const { QuickYAML } = require('quick-yaml.db');
+const { connect } = require("mongoose");
 
 class DiscordBot extends Client {
     collection = {
@@ -24,7 +25,7 @@ class DiscordBot extends Client {
     login_attempts = 0;
     login_timestamp = 0;
     statusMessages = [
-        { name: '发送1条message = $1', type: 4 },
+        { name: '发送1条message = $10', type: 4 },
         { name: 'pls啦让群活跃一下', type: 4 },
         { name: '讲多一点话啦', type: 4 }
     ];
@@ -65,7 +66,7 @@ class DiscordBot extends Client {
         }, 10000);
     }
 
-    connect = async () => {
+    connectAttemp = async () => {
         warn(`Attempting to connect to the Discord bot... (${this.login_attempts + 1})`);
 
         this.login_timestamp = Date.now();
@@ -77,6 +78,13 @@ class DiscordBot extends Client {
             this.events_handler.load();
             this.startStatusRotation();
 
+            warn("Attempting to connect to MongoDB...")
+            await connect(process.env.MONGO_TOKEN)
+            .then(success("Successfully connected to MongoDB"))
+            .catch(err => {
+                error(err)
+            })
+
             warn('Attempting to register application commands... (this might take a while!)');
             await this.commands_handler.registerApplicationCommands(config.development);
             success('Successfully registered application commands. For specific guild? ' + (config.development.enabled ? 'Yes' : 'No'));
@@ -84,7 +92,7 @@ class DiscordBot extends Client {
             error('Failed to connect to the Discord bot, retrying...');
             error(err);
             this.login_attempts++;
-            setTimeout(this.connect, 5000);
+            setTimeout(this.connectAttemp, 5000);
         }
     }
 }

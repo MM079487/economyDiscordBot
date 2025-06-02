@@ -1,4 +1,5 @@
 const express = require('express');
+const { success } = require('./src/utils/Console');
 const server = express();
  
 server.all('/', (req, res) => {
@@ -6,7 +7,7 @@ server.all('/', (req, res) => {
 })
  
 function keepAlive() {
-  server.listen(3000, () => { console.log("Server is Ready!!" + Date.now()) });
+  server.listen(3000, () => { success("Server is Ready!") });
 }
  
 module.exports = keepAlive;
