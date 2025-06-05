@@ -4,5 +4,3 @@ package-lock.json
 
 # DO NOT REMOVE THESE FOR SECURITY
 .env
-database.yml
-terminal.log

@@ -1,0 +1,31 @@
+[90m[10:55:57 PM][39m [33m[Warning][39m Attempting to connect to the Discord bot... (1)
+[90m[10:55:57 PM][39m [32m[OK][39m Server is Ready!
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new application command: slashcommand-eval.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new application command: slashcommand-reload.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new application command: balance.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new application command: checkBet.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new application command: endBet.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new application command: forceAdd.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new application command: forceDeduct.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new application command: leaderboard.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new application command: startBet.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new application command: transfer.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new application command: slashcommand-help.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new application command: slashcommand-ping.js
+[90m[10:55:58 PM][39m [32m[OK][39m Successfully loaded 12 application commands and 0 message commands.
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new component (type: autocomplete) : example-autocomplete.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new component (type: button) : betFirstOptionButton.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new component (type: button) : betSecondOptionButton.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new component (type: button) : example-button.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new component (type: modal) : example-modal.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new component (type: select) : example-menu.js
+[90m[10:55:58 PM][39m [32m[OK][39m Successfully loaded 8 components.
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new event: messageCreate.js
+[90m[10:55:58 PM][39m [34m[Info][39m Loaded new event: onReady.js
+[90m[10:55:58 PM][39m [32m[OK][39m Successfully loaded 2 events.
+[90m[10:55:58 PM][39m [33m[Warning][39m Attempting to connect to MongoDB...
+[90m[10:55:59 PM][39m [32m[OK][39m Successfully connected to MongoDB
+[90m[10:55:59 PM][39m [32m[OK][39m Logged in as Animal Gambling, took 1.617s.
+[90m[10:56:01 PM][39m [33m[Warning][39m Attempting to register application commands... (this might take a while!)
+[90m[10:56:01 PM][39m [32m[OK][39m Successfully registered application commands. For specific guild? No
+[90m[10:56:32 PM][39m [34m[Info][39m New profile Created: 724335794868977735
