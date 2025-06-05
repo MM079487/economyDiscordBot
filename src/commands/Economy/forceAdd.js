@@ -9,7 +9,7 @@ module.exports = new ApplicationCommand({
         name: 'force-add',
         description: '用神之手添加余额',
         type: 1,
-        default_member_permissions: 0,
+        default_member_permissions: PermissionFlagsBits.Administrator.toString(),
         options: [
             {
                 name: 'target',
@@ -26,7 +26,7 @@ module.exports = new ApplicationCommand({
         ]
     },
     options: {
-        botOwner: false
+        botOwner: true
     },
     /**
      * 

@@ -10,7 +10,7 @@ module.exports = new ApplicationCommand({
         name: 'check-bet',
         description: '查看赌局投注人数',
         type: 1,
-        default_member_permissions: 0,
+        default_member_permissions: PermissionFlagsBits.Administrator.toString(),
         options: [{
             name: 'bet-id',
             description: '赌局id',
@@ -19,7 +19,7 @@ module.exports = new ApplicationCommand({
         }]
     },
     options: {
-        botOwner: true
+        botOwner: false
     },
     /**
      * 

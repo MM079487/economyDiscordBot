@@ -8,7 +8,7 @@ module.exports = new ApplicationCommand({
         name: 'start-bet',
         description: '开始一场赌局',
         type: 1,
-        default_member_permissions: 0,
+        default_member_permissions: PermissionFlagsBits.Administrator.toString(),
         options: [{
             name: 'title',
             description: '赌局标题',

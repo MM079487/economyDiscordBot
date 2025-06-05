@@ -12,7 +12,7 @@ module.exports = new ApplicationCommand({
         name: 'end-bet',
         description: '结束一场赌局',
         type: 1,
-        default_member_permissions: 0,
+        default_member_permissions: PermissionFlagsBits.Administrator.toString(),
         options: [{
             name: 'id',
             description: '赌局id',
