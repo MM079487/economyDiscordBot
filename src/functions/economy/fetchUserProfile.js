@@ -1,5 +1,6 @@
 const { Types } = require("mongoose");
 const userProfile = require("../../schemas/userProfile");
+const { error, info } = require("../../utils/Console");
 
 async function fetchUserProfile(userId) {
     let profileFound = await userProfile.findOne({ userId: userId });

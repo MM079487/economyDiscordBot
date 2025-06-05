@@ -19,7 +19,7 @@ module.exports = new ApplicationCommand({
             },
             {
                 name: "amount",
-                description: "多少钱",
+                description: "多少钱 (不接受小数点)",
                 type: ApplicationCommandOptionType.Integer,
                 required: true
             }
