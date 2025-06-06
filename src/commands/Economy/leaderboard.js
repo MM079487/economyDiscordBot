@@ -24,7 +24,7 @@ module.exports = new ApplicationCommand({
 
         try {
 
-            const users = await userProfile.find().sort({ balance: -1 })
+            const users = await userProfile.find().sort({ balance: -1 }).limit(10)
 
             const text = users.map((user, index) => `${index+1}. <@${user.userId}> - $${user.balance}`).join("\n")
 
