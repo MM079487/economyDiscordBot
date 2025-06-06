@@ -68,6 +68,7 @@ module.exports = new ApplicationCommand({
             let loseUsersList = []
             let loserTotalBetAmount = 0
             for (let i = 0; i < usersListArray.length; i++) {
+                loserTotalBetAmount += usersListArray[i].betAmount
                 if (usersListArray[i].choosenOption == resultOptionInt) {
                     //filter who won and give money
                     winUsersList.push({
@@ -80,7 +81,6 @@ module.exports = new ApplicationCommand({
                         "id": usersListArray[i].userId,
                         "betAmount": usersListArray[i].betAmount
                     })
-                    loserTotalBetAmount += usersListArray[i].betAmount
                 }
             }
 
