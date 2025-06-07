@@ -53,8 +53,7 @@ module.exports = new ApplicationCommand({
                 .setColor("Red")
 
                 interaction.reply({
-                    embeds: [embed],
-                    ephemeral: true
+                    embeds: [embed]
                 })
             }
 
