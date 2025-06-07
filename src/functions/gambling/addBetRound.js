@@ -6,6 +6,7 @@ async function addBetRound(titleText, option1Text, option2Text) {
     try {
         let newBet = await new bet({
             betTitle: titleText,
+            locked: false,
             option1Str: option1Text,
             option2Str: option2Text,
             option1Int: 0,

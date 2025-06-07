@@ -4,6 +4,7 @@ const mongooseSequence = require("mongoose-sequence")
 
 const betSchema = new Schema({
     betTitle: String,
+    locked: Boolean,
     option1Str: String,
     option2Str: String,
     option1Int: Number,

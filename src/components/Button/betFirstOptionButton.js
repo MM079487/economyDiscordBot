@@ -26,8 +26,14 @@ module.exports = new Component({
 
         if (currentBetRound) { //if round is found
             const found = await bet.findOne({ betId: betRoundId, "usersId.userId": userId })
+            const roundFound = await bet.findOne({ betId: betRoundId })
             if (found) return interaction.reply({
                 content: "你已经选过了",
+                ephemeral: true
+            })
+            
+            if(roundFound.locked) return interaction.reply({
+                content: "赌局已上锁，无法投注",
                 ephemeral: true
             })
 
