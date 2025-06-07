@@ -68,7 +68,6 @@ module.exports = new ApplicationCommand({
             let loseUsersList = []
             let loserTotalBetAmount = 0
             for (let i = 0; i < usersListArray.length; i++) {
-                loserTotalBetAmount += usersListArray[i].betAmount
                 if (usersListArray[i].choosenOption == resultOptionInt) {
                     //filter who won and give money
                     winUsersList.push({
@@ -81,13 +80,13 @@ module.exports = new ApplicationCommand({
                         "id": usersListArray[i].userId,
                         "betAmount": usersListArray[i].betAmount
                     })
+                    loserTotalBetAmount += usersListArray[i].betAmount
                 }
             }
 
             //赢家平分获得输家总投注
 
             //if no user lose
-            console.log(loseUsersList, winUsersList, loserTotalBetAmount)
             if (loseUsersList.length == 0) {
                 //give all user 2x money
                 winUsersList.forEach(async (winUser) => {
@@ -116,7 +115,6 @@ module.exports = new ApplicationCommand({
                 let descText = ""
                 const devidedLoserBetAmount = Number(loserTotalBetAmount / winUsersList.length)
                 const roundedDevidedLoserBetAmount = Math.round(devidedLoserBetAmount)
-                console.log(devidedLoserBetAmount, roundedDevidedLoserBetAmount)
                 //if both team have users
                 
                 //if no winners
@@ -149,9 +147,11 @@ module.exports = new ApplicationCommand({
                 //if there are winners
                 if(winUsersList.length !== 0){ 
                     //add money to winner collected by losers (equally devided)
+                    //add winner's bet money to winner
                     winUsersList.forEach(async (winUser) => {
                         const selectedUserProfile = await fetchUserProfile(winUser.id)
-                        await userProfile.findOneAndUpdate({ _id: selectedUserProfile._id }, { balance: selectedUserProfile.balance + roundedDevidedLoserBetAmount })
+                        let userBetAmountEntry = selectedRound.usersId.find(user => user.userId == winUser.id)
+                        await userProfile.findOneAndUpdate({ _id: selectedUserProfile._id }, { balance: selectedUserProfile.balance + userBetAmountEntry.betAmount + roundedDevidedLoserBetAmount })
                     })
                 }//else dont send out money
             }
