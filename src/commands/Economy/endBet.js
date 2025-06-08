@@ -122,7 +122,7 @@ module.exports = new ApplicationCommand({
                     descText = `# ${currentBet.option1Str} (${resultScores.option1}人) VS ${currentBet.option2Str} (${resultScores.option2}人)\n赌局结束， \`${resultOptionStr}\` 胜出\n赢家平分获得输家总投注 （但无赢家）\n`
                 }else{
                     //if there are winners
-                    descText = `# ${currentBet.option1Str} (${resultScores.option1}人) VS ${currentBet.option2Str} (${resultScores.option2}人)\n赌局结束， \`${resultOptionStr}\` 胜出\n赢家平分获得输家总投注 \n**$${loserTotalBetAmount} ÷ ${winUsersList.length}人 ≈ $${devidedLoserBetAmount} = ___($${roundedDevidedLoserBetAmount}/人)___**`
+                    descText = `# ${currentBet.option1Str} (${resultScores.option1}人) VS ${currentBet.option2Str} (${resultScores.option2}人)\n赌局结束， \`${resultOptionStr}\` 胜出\n赢家平分获得输家总投注x2 \n**$${loserTotalBetAmount} ÷ ${winUsersList.length}人 ≈ $${devidedLoserBetAmount} = ___($${roundedDevidedLoserBetAmount}/人)___**`
                 }
                 
                 //send announcement
@@ -151,7 +151,7 @@ module.exports = new ApplicationCommand({
                     winUsersList.forEach(async (winUser) => {
                         const selectedUserProfile = await fetchUserProfile(winUser.id)
                         let userBetAmountEntry = selectedRound.usersId.find(user => user.userId == winUser.id)
-                        await userProfile.findOneAndUpdate({ _id: selectedUserProfile._id }, { balance: selectedUserProfile.balance + userBetAmountEntry.betAmount + roundedDevidedLoserBetAmount })
+                        await userProfile.findOneAndUpdate({ _id: selectedUserProfile._id }, { balance: selectedUserProfile.balance + userBetAmountEntry.betAmount + (roundedDevidedLoserBetAmount*2) })
                     })
                 }//else dont send out money
             }
