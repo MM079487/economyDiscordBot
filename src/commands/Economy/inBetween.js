@@ -18,7 +18,7 @@ module.exports = new ApplicationCommand({
     },
     options: {
         botOwner: false,
-        cooldown: 5000
+        cooldown: 3000
     },
     /**
      * 
@@ -55,7 +55,7 @@ module.exports = new ApplicationCommand({
                 if (randomNumber1 > randomNumber2) [randomNumber1, randomNumber2] = [randomNumber2, randomNumber1]
 
                 //while two number is not suitable then regenerate
-            } while (randomNumber1 == randomNumber2 || randomNumber2 - randomNumber1 > 20);
+            } while (randomNumber1 == randomNumber2 || randomNumber2 - randomNumber1 > 30);
 
             //random number from 0 to 100
             const targetNumber = Math.floor(Math.random() * 101)
