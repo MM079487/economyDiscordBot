@@ -1,32 +1,32 @@
-[90m[8:08:58 PM][39m [33m[Warning][39m Attempting to connect to the Discord bot... (1)
-[90m[8:08:58 PM][39m [32m[OK][39m Server is Ready!
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: slashcommand-eval.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: slashcommand-reload.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: balance.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: checkBet.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: endBet.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: forceAdd.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: forceDeduct.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: inBetween.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: leaderboard.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: lockBet.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: startBet.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: transfer.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: slashcommand-help.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new application command: slashcommand-ping.js
-[90m[8:08:59 PM][39m [32m[OK][39m Successfully loaded 14 application commands and 0 message commands.
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new component (type: autocomplete) : example-autocomplete.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new component (type: button) : betFirstOptionButton.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new component (type: button) : betSecondOptionButton.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new component (type: button) : example-button.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new component (type: modal) : example-modal.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new component (type: select) : example-menu.js
-[90m[8:08:59 PM][39m [32m[OK][39m Successfully loaded 8 components.
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new event: messageCreate.js
-[90m[8:08:59 PM][39m [34m[Info][39m Loaded new event: onReady.js
-[90m[8:08:59 PM][39m [32m[OK][39m Successfully loaded 2 events.
-[90m[8:08:59 PM][39m [33m[Warning][39m Attempting to connect to MongoDB...
-[90m[8:08:59 PM][39m [32m[OK][39m Successfully connected to MongoDB
-[90m[8:08:59 PM][39m [32m[OK][39m Logged in as [TEST] Animal Gambling, took 1.251s.
-[90m[8:09:01 PM][39m [33m[Warning][39m Attempting to register application commands... (this might take a while!)
-[90m[8:09:02 PM][39m [32m[OK][39m Successfully registered application commands. For specific guild? No
+[90m[8:14:20 PM][39m [33m[Warning][39m Attempting to connect to the Discord bot... (1)
+[90m[8:14:20 PM][39m [32m[OK][39m Server is Ready!
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: slashcommand-eval.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: slashcommand-reload.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: balance.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: checkBet.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: endBet.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: forceAdd.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: forceDeduct.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: inBetween.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: leaderboard.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: lockBet.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: startBet.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: transfer.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: slashcommand-help.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new application command: slashcommand-ping.js
+[90m[8:14:21 PM][39m [32m[OK][39m Successfully loaded 14 application commands and 0 message commands.
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new component (type: autocomplete) : example-autocomplete.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new component (type: button) : betFirstOptionButton.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new component (type: button) : betSecondOptionButton.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new component (type: button) : example-button.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new component (type: modal) : example-modal.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new component (type: select) : example-menu.js
+[90m[8:14:21 PM][39m [32m[OK][39m Successfully loaded 8 components.
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new event: messageCreate.js
+[90m[8:14:21 PM][39m [34m[Info][39m Loaded new event: onReady.js
+[90m[8:14:21 PM][39m [32m[OK][39m Successfully loaded 2 events.
+[90m[8:14:21 PM][39m [33m[Warning][39m Attempting to connect to MongoDB...
+[90m[8:14:21 PM][39m [32m[OK][39m Successfully connected to MongoDB
+[90m[8:14:21 PM][39m [32m[OK][39m Logged in as [TEST] Animal Gambling, took 1.35s.
+[90m[8:14:21 PM][39m [33m[Warning][39m Attempting to register application commands... (this might take a while!)
+[90m[8:14:22 PM][39m [32m[OK][39m Successfully registered application commands. For specific guild? No

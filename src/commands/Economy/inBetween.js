@@ -43,27 +43,27 @@ module.exports = new ApplicationCommand({
 
             const betAmountDouble = betAmountInput*2
 
-            
-            //generate random number from 0 to 100
-            let randomNumber1, randomNumber2;
+            const listOfCards = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
+            let randomIndex1, randomIndex2;
 
+            //generate random index from array
             do {
-                randomNumber1 = Math.floor(Math.random() * 101)
-                randomNumber2 = Math.floor(Math.random() * 101)
+                randomIndex1 = Math.floor(Math.random() * listOfCards.length);
+                randomIndex2 = Math.floor(Math.random() * listOfCards.length);
 
                 //switch position if num1 > num2
-                if (randomNumber1 > randomNumber2) [randomNumber1, randomNumber2] = [randomNumber2, randomNumber1]
+                if (randomIndex1 > randomIndex2) [randomIndex1, randomIndex2] = [randomIndex2, randomIndex1]
 
                 //while two number is not suitable then regenerate
-            } while (randomNumber1 == randomNumber2 || randomNumber2 - randomNumber1 > 30);
+            } while (randomIndex1 == randomIndex2);
 
-            //random number from 0 to 100
-            const targetNumber = Math.floor(Math.random() * 101)
+            const targetIndex = Math.floor(Math.random() * listOfCards.length);
+
 
             const embed = new EmbedBuilder()
                 .setTitle(`${interaction.user.tag} 的射龙门`)
                 .setThumbnail(interaction.user.displayAvatarURL())
-                .setFields({ name: `|${randomNumber1}| - |?|`, value: `你得到：?` })
+                .setFields({ name: `|${listOfCards[randomIndex1]}| - |?|`, value: `你得到：?` })
                 .setFooter({ text: `赌注：$${betAmountInput}` })
 
             interaction.reply({
@@ -72,7 +72,7 @@ module.exports = new ApplicationCommand({
 
             setTimeout(() => {
                 embed
-                    .setFields({ name: `|${randomNumber1}| - |${randomNumber2}|`, value: `你得到：?` })
+                    .setFields({ name: `|${listOfCards[randomIndex1]}| - |${listOfCards[randomIndex2]}|`, value: `你得到：?` })
 
                 interaction.editReply({
                     embeds: [embed]
@@ -86,7 +86,7 @@ module.exports = new ApplicationCommand({
 
 
                 //if user win the bet
-                if (targetNumber > randomNumber1 && targetNumber < randomNumber2) {
+                if (targetIndex > randomIndex1 && targetIndex < randomIndex2) {
                     embed
                         .setDescription("# Goal ⚽")
                         .setColor("Gold")
@@ -95,7 +95,7 @@ module.exports = new ApplicationCommand({
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet + betAmountDouble })
 
                     //else if user unfortunately get the exact number
-                } else if (targetNumber == randomNumber1 || targetNumber == randomNumber2) {
+                } else if (targetIndex == randomIndex1 || targetIndex == randomIndex2) {
                     embed
                         .setDescription("# 撞tiang 💈")
                         .setColor("LuminousVividPink")
@@ -114,7 +114,7 @@ module.exports = new ApplicationCommand({
                 }
 
                 embed
-                    .setFields({ name: `|${randomNumber1}| - |${randomNumber2}|`, value: `你得到：${targetNumber}` })
+                    .setFields({ name: `|${listOfCards[randomIndex1]}| - |${listOfCards[randomIndex2]}|`, value: `你得到：${listOfCards[targetIndex]}` })
 
                 interaction.editReply({
                     embeds: [embed]
