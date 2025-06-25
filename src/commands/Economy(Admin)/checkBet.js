@@ -1,8 +1,6 @@
 const { ChatInputCommandInteraction, ApplicationCommandOptionType, AttachmentBuilder, EmbedBuilder, PermissionFlagsBits } = require("discord.js");
-const DiscordBot = require("../../client/DiscordBot");
-const ApplicationCommand = require("../../structure/ApplicationCommand");
-const { info, error } = require("../../utils/Console");
-const getUserProfile = require("../../functions/economy/getUserProfile.js");
+const DiscordBot = require("../../client/DiscordBot.js");
+const ApplicationCommand = require("../../structure/ApplicationCommand.js");
 const getBetRound = require("../../functions/gambling/getBetRound.js");
 
 module.exports = new ApplicationCommand({
@@ -35,6 +33,11 @@ module.exports = new ApplicationCommand({
 
             if(!currentBet) return interaction.reply({
                 content:"找不到赌局",
+                ephemeral: true
+            })
+
+            if(currentBet.usersId.length < 1) return interaction.reply({
+                content:"无人下注",
                 ephemeral: true
             })
 
