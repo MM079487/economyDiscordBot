@@ -1,7 +1,7 @@
 const { ChatInputCommandInteraction, ApplicationCommandOptionType, AttachmentBuilder, EmbedBuilder, PermissionFlagsBits } = require("discord.js");
 const DiscordBot = require("../../client/DiscordBot");
 const ApplicationCommand = require("../../structure/ApplicationCommand");
-const getGiveawayRound = require("../../functions/gambling/getGiveawayROund");
+const getGiveawayRound = require("../../functions/gambling/getGiveawayRound");
 const getUserProfile = require("../../functions/economy/getUserProfile")
 const { info } = require("../../utils/Console");
 const giveaway = require("../../schemas/giveaway");
