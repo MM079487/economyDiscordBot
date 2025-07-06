@@ -24,7 +24,6 @@ module.exports = new ApplicationCommand({
      * @param {ChatInputCommandInteraction} interaction 
      */
     run: async (client, interaction) => {
-        await interaction.deferReply();
         const targetUser = interaction.options.getUser("target") || interaction.user;
 
         try {
@@ -36,7 +35,7 @@ module.exports = new ApplicationCommand({
                 .setColor("Red")
                 .setDescription("TA 还没赚过1毛钱")
 
-                interaction.editReply({embeds: [errorEmbed]})
+                interaction.reply({embeds: [errorEmbed]})
             }else{
                 const embed = new EmbedBuilder()
                 .setTitle(`${targetUser.tag} 的资产`)
@@ -44,12 +43,12 @@ module.exports = new ApplicationCommand({
                 .setColor("Green")
                 .setDescription(`# $${userProfileFound.balance}`)
 
-                interaction.editReply({embeds: [embed]})
+                interaction.reply({embeds: [embed]})
             }
 
 
         } catch (err) {
-            await interaction.editReply({
+            await interaction.reply({
                 content: 'Something went wrong.',
                 files: [
                     new AttachmentBuilder(Buffer.from(`${err}`, 'utf-8'), { name: 'output.ts' })

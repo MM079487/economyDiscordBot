@@ -20,7 +20,7 @@ module.exports = new Event({
         )
 
         //give daily reward
-        const userLastDailyDate = profileFound.lastDailyDate.setHours(0, 0, 0, 0)
+        const userLastDailyDate = await profileFound.lastDailyDate.setHours(0, 0, 0, 0)
         const currentDate = new Date().setHours(0, 0, 0, 0)
         const dailyRewardMoney = 3000
 
