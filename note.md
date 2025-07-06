@@ -1,0 +1,2 @@
+- bank loan system
+- daily reward system

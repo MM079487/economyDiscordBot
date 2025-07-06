@@ -9,6 +9,7 @@ async function fetchUserProfile(userId) {
         profileFound = await new userProfile({
             _id: new Types.ObjectId(),
             userId: userId,
+            lastDailyDate: new Date()
         });
 
         await profileFound.save().then(async profile => {
