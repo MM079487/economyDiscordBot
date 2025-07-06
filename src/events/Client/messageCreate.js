@@ -26,9 +26,6 @@ module.exports = new Event({
 
 
         //user last daily is in the past
-        console.log(userLastDailyDate, currentDate)
-
-
         if(userLastDailyDate < currentDate){
             //give daily reward & update date
             await userProfile.findOneAndUpdate(
@@ -40,7 +37,7 @@ module.exports = new Event({
             )
             const embed = new EmbedBuilder()
             .setTitle("每日签到")
-            .setColor("")
+            .setColor("Green")
             .setDescription("奖励已发放 ( + $3000 )")
             .setFooter({ text: "每天凌晨12点刷新" })
 
