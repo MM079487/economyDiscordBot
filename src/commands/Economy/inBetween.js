@@ -72,7 +72,7 @@ module.exports = new ApplicationCommand({
             }
 
             const minWinRate = 0.30
-            const maxWinRate = 0.75
+            const maxWinRate = 0.70
 
             const randomWinRate = minWinRate + seededRandom(seed) * (maxWinRate - minWinRate);
 
