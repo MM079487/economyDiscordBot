@@ -26,7 +26,7 @@ module.exports = new ApplicationCommand({
      * @param {ChatInputCommandInteraction} interaction 
      */
     run: async (client, interaction) => {
-        interaction.deferReply()
+        await interaction.deferReply()
         try {
             const betAmountInput = interaction.options.getInteger("bet-amount")
             const currentUserProfile = await fetchUserProfile(interaction.user.id)
@@ -71,8 +71,8 @@ module.exports = new ApplicationCommand({
                 return x - Math.floor(x); // fractional part, always [0, 1)
             }
 
-            const minWinRate = 0.50
-            const maxWinRate = 0.80
+            const minWinRate = 0.30
+            const maxWinRate = 0.75
 
             const randomWinRate = minWinRate + seededRandom(seed) * (maxWinRate - minWinRate);
 
@@ -99,7 +99,7 @@ module.exports = new ApplicationCommand({
                 .setDescription(`# |${listOfCards[randomIndex1]}| - |?|\n# 你得到：?`)
                 .setFooter({ text: `赌注：$${betAmountInput}` })
 
-            interaction.reply({
+            interaction.editReply({
                 embeds: [embed]
             })
 
@@ -130,7 +130,7 @@ module.exports = new ApplicationCommand({
                     //else if user unfortunately get the exact number
                 } else if (targetIndex == randomIndex1 || targetIndex == randomIndex2) {
                     embed
-                        .setDescription("# 撞tiang 💈")
+                        .setFields({ name:"撞tiang", value:"💈"})
                         .setColor("LuminousVividPink")
                         .setFooter({ text: `赌注：$${betAmountInput} (撞tiang -$${betAmountDouble})` })
 
@@ -139,7 +139,7 @@ module.exports = new ApplicationCommand({
                     //else user lose the bet
                 } else {
                     embed
-                        .setDescription("# Out ⛔")
+                        .setFields({ name:"Out", value:"⛔"})
                         .setColor("DarkVividPink")
                         .setFooter({ text: `赌注：$${betAmountInput} (失败 -$${betAmountInput})` })
 
