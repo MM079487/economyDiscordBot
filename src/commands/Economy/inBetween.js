@@ -26,7 +26,7 @@ module.exports = new ApplicationCommand({
      * @param {ChatInputCommandInteraction} interaction 
      */
     run: async (client, interaction) => {
-
+        interaction.deferReply()
         try {
             const betAmountInput = interaction.options.getInteger("bet-amount")
             const currentUserProfile = await fetchUserProfile(interaction.user.id)
