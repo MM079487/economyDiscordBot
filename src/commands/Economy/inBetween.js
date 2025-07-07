@@ -55,7 +55,7 @@ module.exports = new ApplicationCommand({
                 if (randomIndex1 > randomIndex2) [randomIndex1, randomIndex2] = [randomIndex2, randomIndex1]
 
                 //while two number is not suitable then regenerate
-            } while (randomIndex1 == randomIndex2);
+            } while (randomIndex1 == randomIndex2 || (randomIndex2 - randomIndex1) < 3);
 
             const targetIndex = Math.floor(Math.random() * listOfCards.length);
 
