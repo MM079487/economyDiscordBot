@@ -57,13 +57,46 @@ module.exports = new ApplicationCommand({
                 //while two number is not suitable then regenerate
             } while (randomIndex1 == randomIndex2 || (randomIndex2 - randomIndex1) < 3);
 
-            const targetIndex = Math.floor(Math.random() * listOfCards.length);
+            let targetIndex;
+
+            //random winning rate per day is different
+            const today = new Date()
+            today.setHours(0, 0, 0, 0)
+
+            const seed = today.getTime()
+
+            function seededRandom(seed){
+                // Xorshift-like simple hash
+                let x = Math.sin(seed) * 10000;
+                return x - Math.floor(x); // fractional part, always [0, 1)
+            }
+
+            const minWinRate = 0.50
+            const maxWinRate = 0.80
+
+            const randomWinRate = minWinRate + seededRandom(seed) * (maxWinRate - minWinRate);
+
+            const finalWinRate = Math.round(randomWinRate * 100) / 100; //round off to 2 decimal places
+
+            //random winning chance
+            if(Math.random() < finalWinRate){
+                targetIndex = randomIndex1 + 1 + Math.floor(Math.random() * (randomIndex2 - randomIndex1 - 1));
+            }else{
+                let outOfRange;
+
+                //generate random index until it is out of range
+                do {
+                    outOfRange = Math.floor(Math.random() * listOfCards.length)
+                } while (outOfRange > randomIndex1 && outOfRange < randomIndex2)
+                targetIndex = outOfRange
+            }
+            
 
 
             const embed = new EmbedBuilder()
-                .setTitle(`${interaction.user.tag} 的射龙门`)
+                .setTitle(`射龙门 (今日胜率: ${finalWinRate*100}%)`)
                 .setThumbnail(interaction.user.displayAvatarURL())
-                .setFields({ name: `|${listOfCards[randomIndex1]}| - |?|`, value: `你得到：?` })
+                .setDescription(`# |${listOfCards[randomIndex1]}| - |?|\n# 你得到：?`)
                 .setFooter({ text: `赌注：$${betAmountInput}` })
 
             interaction.reply({
@@ -72,7 +105,7 @@ module.exports = new ApplicationCommand({
 
             setTimeout(() => {
                 embed
-                    .setFields({ name: `|${listOfCards[randomIndex1]}| - |${listOfCards[randomIndex2]}|`, value: `你得到：?` })
+                    .setDescription(`# |${listOfCards[randomIndex1]}| - |${listOfCards[randomIndex2]}|\n# 你得到：?` )
 
                 interaction.editReply({
                     embeds: [embed]
@@ -88,7 +121,7 @@ module.exports = new ApplicationCommand({
                 //if user win the bet
                 if (targetIndex > randomIndex1 && targetIndex < randomIndex2) {
                     embed
-                        .setDescription("# Goal ⚽")
+                        .setFields({ name:"Goal", value:"⚽"})
                         .setColor("Gold")
                         .setFooter({ text: `赌注：$${betAmountInput} (成功 +$${betAmountDouble})` })
 
@@ -114,7 +147,7 @@ module.exports = new ApplicationCommand({
                 }
 
                 embed
-                    .setFields({ name: `|${listOfCards[randomIndex1]}| - |${listOfCards[randomIndex2]}|`, value: `你得到：${listOfCards[targetIndex]}` })
+                    .setDescription(`# |${listOfCards[randomIndex1]}| - |${listOfCards[randomIndex2]}|\n# 你得到：${listOfCards[targetIndex]}` )
 
                 interaction.editReply({
                     embeds: [embed]
