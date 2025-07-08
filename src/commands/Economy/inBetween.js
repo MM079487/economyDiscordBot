@@ -95,7 +95,7 @@ module.exports = new ApplicationCommand({
                 .setTitle(`射龙门 (今日胜率: ${finalWinRate*100}%)`)
                 .setThumbnail(interaction.user.displayAvatarURL())
                 .setDescription(`# |${listOfCards[randomIndex1]}| - |?|\n# 你得到：?`)
-                .setFooter({ text: `赌注：$${betAmountInput}` })
+                .setFooter({ text: `赌注：$${betAmountInput.toLocaleString("en-US")}` })
 
             interaction.editReply({
                 embeds: [embed]
@@ -121,7 +121,7 @@ module.exports = new ApplicationCommand({
                     embed
                         .setFields({ name:"Goal", value:"⚽"})
                         .setColor("Gold")
-                        .setFooter({ text: `赌注：$${betAmountInput} (成功 +$${betAmountDouble})` })
+                        .setFooter({ text: `赌注：$${betAmountInput.toLocaleString("en-US")} (成功 +$${betAmountDouble.toLocaleString("en-US")})` })
 
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet + betAmountDouble })
 
@@ -130,7 +130,7 @@ module.exports = new ApplicationCommand({
                     embed
                         .setFields({ name:"撞tiang", value:"💈"})
                         .setColor("LuminousVividPink")
-                        .setFooter({ text: `赌注：$${betAmountInput} (撞tiang -$${betAmountDouble})` })
+                        .setFooter({ text: `赌注：$${betAmountInput.toLocaleString("en-US")} (撞tiang -$${betAmountDouble.toLocaleString("en-US")})` })
 
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet - betAmountInput })
 
@@ -139,7 +139,7 @@ module.exports = new ApplicationCommand({
                     embed
                         .setFields({ name:"Out", value:"⛔"})
                         .setColor("DarkVividPink")
-                        .setFooter({ text: `赌注：$${betAmountInput} (失败 -$${betAmountInput})` })
+                        .setFooter({ text: `赌注：$${betAmountInput.toLocaleString("en-US")} (失败 -$${betAmountInput.toLocaleString("en-US")})` })
 
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet })
                 }
