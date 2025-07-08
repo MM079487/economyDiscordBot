@@ -21,16 +21,13 @@ module.exports = new Event({
 
         //give daily reward
         const userLastDailyDate = await new Date(profileFound.lastDailyDate)
-        userLastDailyDate.setHours(8, 0, 0, 0)
         const currentDate = new Date()
-        currentDate.setHours(8, 0, 0, 0)
         const dailyRewardMoney = 3000
 
 
 
-        //user last daily is in the past
-
-        if(userLastDailyDate < currentDate){
+        //if user last daily is in the past
+        if(userLastDailyDate.toLocaleDateString() !== currentDate.toLocaleDateString()){
             //give daily reward & update date
             await userProfile.findOneAndUpdate(
                 { _id: profileFound._id },
