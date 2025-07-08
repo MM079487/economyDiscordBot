@@ -31,12 +31,12 @@ module.exports = new ApplicationCommand({
             const betAmountInput = interaction.options.getInteger("bet-amount")
             const currentUserProfile = await fetchUserProfile(interaction.user.id)
 
-            if(betAmountInput > currentUserProfile.balance) return interaction.reply({
+            if(betAmountInput > currentUserProfile.balance) return interaction.editReply({
                 content:"你身上没有这么多钱",
                 ephemeral: true
             })
 
-            if(betAmountInput < 10) return interaction.reply({
+            if(betAmountInput < 10) return interaction.editReply({
                 content:"最少$10一次",
                 ephemeral: true
             })
