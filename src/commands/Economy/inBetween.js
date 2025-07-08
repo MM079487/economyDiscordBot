@@ -145,6 +145,7 @@ module.exports = new ApplicationCommand({
 
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet })
                 }
+                embed.setImage(`https://deckofcardsapi.com/static/img/${listOfCards[targetIndex]}S.png`)
 
                 embed
                     .setDescription(`# |${listOfCards[randomIndex1]}| - |${listOfCards[randomIndex2]}|\n# 你得到：${listOfCards[targetIndex]}` )
