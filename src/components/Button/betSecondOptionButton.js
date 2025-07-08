@@ -40,7 +40,7 @@ module.exports = new Component({
             let isRoundFound = await bet.findOne({ betId: betRoundId });
             if (isRoundFound) {
 
-                const amountOptions = [10, 50, 100, 500, 800, 1000, 5000, 8000, 10000, 50000, 80000, 100000, 500000, 800000, 1000000, 5000000, 8000000]
+                const amountOptions = [10, 50, 100, 500, 800, 1000, 5000, 8000, 10000, 50000, 80000, 100000, 500000, 800000, 1000000, 5000000, 8000000, 10000000, 50000000, 80000000, 100000000, 500000000, 800000000, 1000000000, 5000000000, 8000000000]
                 const affordableOption = amountOptions.filter(amount => amount <= userSelected.balance)
 
                 if (affordableOption.length == 0) { //no amount above is affordable
@@ -61,7 +61,7 @@ module.exports = new Component({
                     .addOptions(
                         affordableOption.map(amount =>
                             new StringSelectMenuOptionBuilder()
-                                .setLabel(`$${amount}`)
+                                .setLabel(`$${amount.toLocaleString("en-US")}`)
                                 .setValue(amount.toString())
                         )
                     );
