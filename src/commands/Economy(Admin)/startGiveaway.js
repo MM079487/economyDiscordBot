@@ -38,7 +38,7 @@ module.exports = new ApplicationCommand({
             const embed = new EmbedBuilder()
                 .setTitle("幸运抽奖")
                 .setColor("Green")
-                .setDescription(`# 赢家获得：$${winAmountInput}`)
+                .setDescription(`# 赢家获得：$${winAmountInput.toLocaleString("en-US")}`)
                 .setTimestamp()
                 .setFooter({ text: String(giveawayId) })
 

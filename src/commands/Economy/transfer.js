@@ -67,8 +67,8 @@ module.exports = new ApplicationCommand({
             await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: currentUserProfile.balance - targetAmount })
 
             const embed = new EmbedBuilder()
-            .setTitle(`成功将 $${targetAmount} 从 ${interaction.user.tag} 转入 ${targetUser.tag} 的账户`)
-            .setDescription(`# <@${interaction.user.id}> -> <@${targetUser.id}> ($${targetAmount})`)
+            .setTitle(`成功将 $${targetAmount.toLocaleString("en-US")} 从 ${interaction.user.tag} 转入 ${targetUser.tag} 的账户`)
+            .setDescription(`# <@${interaction.user.id}> -> <@${targetUser.id}> ($${targetAmount.toLocaleString("en-US")})`)
             .setColor("Aqua")
 
             await interaction.reply({

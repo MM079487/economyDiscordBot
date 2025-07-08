@@ -52,7 +52,7 @@ module.exports = new ApplicationCommand({
             const embed = new EmbedBuilder()
             .setTitle(`幸运抽奖 #${giveawayIdInput} 结束`)
             .setColor("Red")
-            .setDescription(`# 赢家: <@${usersId[randomUserIndex]}>\n赢得 $${winAmount}`)
+            .setDescription(`# 赢家: <@${usersId[randomUserIndex]}>\n赢得 $${winAmount.toLocaleString("en-US")}`)
 
             interaction.reply({
                 embeds: [embed]

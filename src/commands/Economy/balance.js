@@ -41,7 +41,7 @@ module.exports = new ApplicationCommand({
                 .setTitle(`${targetUser.tag} 的资产`)
                 .setThumbnail(targetUser.displayAvatarURL({ size: 512 }))
                 .setColor("Green")
-                .setDescription(`# $${userProfileFound.balance}`)
+                .setDescription(`# $${userProfileFound.balance.toLocaleString("en-US")}`)
 
                 interaction.reply({embeds: [embed]})
             }
