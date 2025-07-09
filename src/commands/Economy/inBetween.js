@@ -121,7 +121,7 @@ module.exports = new ApplicationCommand({
                     embed
                         .setFields({ name:"Goal", value:"⚽"})
                         .setColor("Gold")
-                        .setFooter({ text: `赌注：$${betAmountInput.toLocaleString("en-US")} (成功 +$${betAmountDouble.toLocaleString("en-US")})` })
+                        .setFooter({ text: `赌注：$${betAmountInput.toLocaleString("en-US")} (成功 +$${betAmountInput.toLocaleString("en-US")})` })
                         .addFields({ name: " ", value: `余额： $${(userBalanceAfterBet + betAmountDouble).toLocaleString("en-US")}` })
 
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet + betAmountDouble })
