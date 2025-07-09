@@ -26,16 +26,16 @@ module.exports = new ApplicationCommand({
      * @param {ChatInputCommandInteraction} interaction 
      */
     run: async (client, interaction) => {
-        await interaction.deferReply()
+        await interaction.deferReply();
         try {
             const betAmountInput = interaction.options.getInteger("bet-amount")
             const currentUserProfile = await fetchUserProfile(interaction.user.id)
 
-            if(betAmountInput > currentUserProfile.balance) return interaction.editReply({
+            if(betAmountInput > currentUserProfile.balance) return await interaction.editReply({
                 content:"你身上没有这么多钱"
             })
 
-            if(betAmountInput < 10) return interaction.editReply({
+            if(betAmountInput < 10) return await interaction.editReply({
                 content:"最少$10一次"
             })
 
@@ -97,15 +97,15 @@ module.exports = new ApplicationCommand({
                 .setDescription(`# |${listOfCards[randomIndex1]}| - |?|\n# 你得到：?`)
                 .setFooter({ text: `赌注：$${betAmountInput.toLocaleString("en-US")}` })
 
-            interaction.editReply({
+            await interaction.editReply({
                 embeds: [embed]
             })
 
-            setTimeout(() => {
+            setTimeout(async () => {
                 embed
                     .setDescription(`# |${listOfCards[randomIndex1]}| - |${listOfCards[randomIndex2]}|\n# 你得到：?` )
 
-                interaction.editReply({
+                await interaction.editReply({
                     embeds: [embed]
                 })
 
@@ -143,12 +143,11 @@ module.exports = new ApplicationCommand({
 
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet })
                 }
-                await embed.setImage(`https://deckofcardsapi.com/static/img/${listOfCards[targetIndex]}S.png`)
 
                 embed
                     .setDescription(`# |${listOfCards[randomIndex1]}| - |${listOfCards[randomIndex2]}|\n# 你得到：${listOfCards[targetIndex]}` )
 
-                interaction.editReply({
+                await nteraction.editReply({
                     embeds: [embed]
                 })
             }, 3500);
