@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    OK
+
+    <div class="container">
+        <input id="dateInput" type="date" />
+        <button onclick="buttonOnClick()">Check</button>
+        <div class="percentage">0%</div>
+    </div>
+</body>
+<style>
+    .container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    #dateInput {
+        font-size: 50px;
+        margin: 10px;
+    }
+
+    button {
+        text-align: center;
+    }
+
+    .percentage {
+        font-size: 50px;
+    }
+</style>
+<script>
+    const dateInput = document.getElementById("dateInput")
+    const percentageOutput = document.querySelector(".percentage")
+
+    dateInput.value = new Date().toLocaleDateString("fr-CA")
+    console.log(new Date().toLocaleDateString("fr-CA"))
+
+    function buttonOnClick() {
+
+        const today = new Date(dateInput.value)
+        console.log(dateInput.value)
+        today.setHours(0, 0, 0, 0)
+
+        const seed = today.getTime()
+
+        function seededRandom(seed) {
+            // Xorshift-like simple hash
+            let x = Math.sin(seed) * 10000;
+            return x - Math.floor(x); // fractional part, always [0, 1)
+        }
+
+        const minWinRate = 0.20
+        const maxWinRate = 0.70
+
+        const randomWinRate = minWinRate + seededRandom(seed) * (maxWinRate - minWinRate);
+
+        percentageOutput.innerHTML = Math.round(randomWinRate * 100) + "%"
+    }
+
+</script>
+
+</html>

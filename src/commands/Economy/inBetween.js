@@ -59,7 +59,7 @@ module.exports = new ApplicationCommand({
 
             //random winning rate per day is different
             const today = new Date()
-            today.setHours(8, 0, 0, 0)
+            today.setHours(0, 0, 0, 0)
 
             const seed = today.getTime()
 
