@@ -122,6 +122,7 @@ module.exports = new ApplicationCommand({
                         .setFields({ name:"Goal", value:"⚽"})
                         .setColor("Gold")
                         .setFooter({ text: `赌注：$${betAmountInput.toLocaleString("en-US")} (成功 +$${betAmountDouble.toLocaleString("en-US")})` })
+                        .addFields({ name: " ", value: `余额： $${(userBalanceAfterBet + betAmountDouble).toLocaleString("en-US")}` })
 
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet + betAmountDouble })
 
@@ -131,6 +132,7 @@ module.exports = new ApplicationCommand({
                         .setFields({ name:"撞tiang", value:"💈"})
                         .setColor("LuminousVividPink")
                         .setFooter({ text: `赌注：$${betAmountInput.toLocaleString("en-US")} (撞tiang -$${betAmountDouble.toLocaleString("en-US")})` })
+                        .addFields({ name: " ", value: `余额： $${(userBalanceAfterBet - betAmountInput).toLocaleString("en-US")}` })
 
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet - betAmountInput })
 
@@ -140,14 +142,16 @@ module.exports = new ApplicationCommand({
                         .setFields({ name:"Out", value:"⛔"})
                         .setColor("DarkVividPink")
                         .setFooter({ text: `赌注：$${betAmountInput.toLocaleString("en-US")} (失败 -$${betAmountInput.toLocaleString("en-US")})` })
+                        .addFields({ name: " ", value: `余额： $${(userBalanceAfterBet).toLocaleString("en-US")}` })
 
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet })
                 }
 
                 embed
                     .setDescription(`# |${listOfCards[randomIndex1]}| - |${listOfCards[randomIndex2]}|\n# 你得到：${listOfCards[targetIndex]}` )
+                    
 
-                await nteraction.editReply({
+                await interaction.editReply({
                     embeds: [embed]
                 })
             }, 3500);
