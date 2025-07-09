@@ -132,7 +132,7 @@ module.exports = new ApplicationCommand({
                         .setFields({ name:"撞tiang", value:"💈"})
                         .setColor("LuminousVividPink")
                         .addFields({ name: " ", value: `-$${betAmountInput.toLocaleString("en-US")}\n-$${betAmountInput.toLocaleString("en-US")}\n----------\n-$${betAmountDouble.toLocaleString("en-US")}` })
-                        .setFooter({ text: `余额： $${(userBalanceAfterBet - betAmountInput).toLocaleString("en-US")}` })
+                        .setFooter({ text: `余额: $${(userBalanceAfterBet - betAmountInput).toLocaleString("en-US")}` })
 
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet - betAmountInput })
 
@@ -142,7 +142,7 @@ module.exports = new ApplicationCommand({
                         .setFields({ name:"Out", value:"⛔"})
                         .setColor("DarkVividPink")
                         .addFields({ name:" ", value: `-$${betAmountInput.toLocaleString("en-US")}\n+$0\n----------\n-$${betAmountInput.toLocaleString("en-US")}` })
-                        .setFooter({ text: `余额： $${(userBalanceAfterBet).toLocaleString("en-US")}` })
+                        .setFooter({ text: `余额: $${(userBalanceAfterBet).toLocaleString("en-US")}` })
 
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet })
                 }
