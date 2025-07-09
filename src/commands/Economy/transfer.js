@@ -83,6 +83,7 @@ module.exports = new ApplicationCommand({
                     new AttachmentBuilder(Buffer.from(`${err}`, 'utf-8'), { name: 'output.ts' })
                 ]
             });
+            console.log(err)
         };
     }
 }).toJSON();
