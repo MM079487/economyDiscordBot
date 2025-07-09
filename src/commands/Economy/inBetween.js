@@ -121,7 +121,7 @@ module.exports = new ApplicationCommand({
                     embed
                         .setFields({ name:"Goal", value:"⚽"})
                         .setColor("Gold")
-                        .addFields({ name:" ", value: `-$${betAmountInput.toLocaleString("en-US")}\n+$${betAmountDouble.toLocaleString("en-US")}\n----------\n$${betAmountInput}` })
+                        .addFields({ name:" ", value: `-$${betAmountInput.toLocaleString("en-US")}\n+$${betAmountDouble.toLocaleString("en-US")}\n----------\n$${betAmountInput.toLocaleString("en-US")}` })
                         .setFooter({ text: `余额: $${(userBalanceAfterBet + betAmountDouble).toLocaleString("en-US")}` })
 
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet + betAmountDouble })
@@ -131,7 +131,7 @@ module.exports = new ApplicationCommand({
                     embed
                         .setFields({ name:"撞tiang", value:"💈"})
                         .setColor("LuminousVividPink")
-                        .addFields({ name: " ", value: `-$${betAmountInput.toLocaleString("en-US")}\n-$${betAmountInput.toLocaleString("en-US")}\n----------\n-$${betAmountDouble}` })
+                        .addFields({ name: " ", value: `-$${betAmountInput.toLocaleString("en-US")}\n-$${betAmountInput.toLocaleString("en-US")}\n----------\n-$${betAmountDouble.toLocaleString("en-US")}` })
                         .setFooter({ text: `余额： $${(userBalanceAfterBet - betAmountInput).toLocaleString("en-US")}` })
 
                     await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet - betAmountInput })
