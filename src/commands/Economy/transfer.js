@@ -35,6 +35,9 @@ module.exports = new ApplicationCommand({
     run: async (client, interaction) => {
         const targetUser = interaction.options.getUser("target")
         const targetAmount = interaction.options.getInteger("amount")
+
+        const session = await userProfile.startSession()
+        session.startTransaction()
         
         
         try {
@@ -62,9 +65,19 @@ module.exports = new ApplicationCommand({
             })
             
 
-            await userProfile.findOneAndUpdate({ _id: selectedUserProfile._id }, { balance: selectedUserProfile.balance + targetAmount })
+            await userProfile.updateOne({ _id: selectedUserProfile._id },
+                 { $inc: { balance: targetAmount } },
+                 { session }
+            )
 
-            await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: currentUserProfile.balance - targetAmount })
+            await userProfile.findOneAndUpdate({ _id: currentUserProfile._id },
+                 { $inc : { balance: -targetAmount } },
+                 { session }
+            )
+
+            await session.commitTransaction()
+            await session.endSession()
+
 
             const embed = new EmbedBuilder()
             .setTitle(`成功将 $${targetAmount.toLocaleString("en-US")} 从 ${interaction.user.tag} 转入 ${targetUser.tag} 的账户`)
@@ -77,7 +90,10 @@ module.exports = new ApplicationCommand({
 
 
         } catch (err) {
-            await interaction.editReply({
+            await session.abortTransaction();
+            await session.endSession();
+            
+            await interaction.reply({
                 content: 'Something went wrong.',
                 files: [
                     new AttachmentBuilder(Buffer.from(`${err}`, 'utf-8'), { name: 'output.ts' })

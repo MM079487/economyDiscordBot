@@ -125,7 +125,7 @@ module.exports = new ApplicationCommand({
                         .addFields({ name:" ", value: `-$${betAmountInput.toLocaleString("en-US")}\n+$${betAmountDouble.toLocaleString("en-US")}\n----------\n$${betAmountInput.toLocaleString("en-US")}` })
                         .setFooter({ text: `余额: $${(userBalanceAfterBet + betAmountDouble).toLocaleString("en-US")}` })
 
-                    await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet + betAmountDouble })
+                    await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { $inc: { balance: betAmountInput } })
 
                     //else if user unfortunately get the exact number
                 } else if (targetIndex == randomIndex1 || targetIndex == randomIndex2) {
@@ -135,7 +135,7 @@ module.exports = new ApplicationCommand({
                         .addFields({ name: " ", value: `-$${betAmountInput.toLocaleString("en-US")}\n-$${betAmountInput.toLocaleString("en-US")}\n----------\n-$${betAmountDouble.toLocaleString("en-US")}` })
                         .setFooter({ text: `余额: $${(userBalanceAfterBet - betAmountInput).toLocaleString("en-US")}` })
 
-                    await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet - betAmountInput })
+                    await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { $inc: { balance: -betAmountDouble } })
 
                     //else user lose the bet
                 } else {
@@ -145,7 +145,7 @@ module.exports = new ApplicationCommand({
                         .addFields({ name:" ", value: `-$${betAmountInput.toLocaleString("en-US")}\n+$0\n----------\n-$${betAmountInput.toLocaleString("en-US")}` })
                         .setFooter({ text: `余额: $${(userBalanceAfterBet).toLocaleString("en-US")}` })
 
-                    await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { balance: userBalanceAfterBet })
+                    await userProfile.findOneAndUpdate({ _id: currentUserProfile._id }, { $inc: { balance: -betAmountInput } })
                 }
 
                 embed
