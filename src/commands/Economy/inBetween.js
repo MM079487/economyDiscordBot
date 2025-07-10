@@ -78,7 +78,7 @@ module.exports = new ApplicationCommand({
             const randomWinRate = minWinRate + seededRandom(seed) * (maxWinRate - minWinRate);
 
             const finalWinRate = Math.round(randomWinRate * 100) / 100; //round off to 2 decimal places
-            console.log("Win rate gen")
+            console.log("Win rate gen", finalWinRate)
 
             //random winning chance
             if (Math.random() < finalWinRate) {
@@ -88,13 +88,14 @@ module.exports = new ApplicationCommand({
                 let outOfRange;
                 let tiangRate = 6 / 50  // 6 out of 50 cards to tiang
                 const finalTiangRate = Math.round(tiangRate * 100) / 100
+                console.log("LOSE")
 
                 //generate random index until it is out of range
                 do {
                     outOfRange = Math.floor(Math.random() * listOfCards.length)
                 } while (outOfRange >= randomIndex1 && outOfRange <= randomIndex2);
                 targetIndex = outOfRange
-                console.log("LOSE")
+                console.log("OUT OF RANGE GEN")
 
                 if (Math.random() < finalTiangRate) {
                     console.log("TIANG")
