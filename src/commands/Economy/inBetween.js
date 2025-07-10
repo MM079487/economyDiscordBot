@@ -91,7 +91,7 @@ module.exports = new ApplicationCommand({
                 } while (outOfRange >= randomIndex1 && outOfRange <= randomIndex2);
                 targetIndex = outOfRange
                 
-                if(Math.random() < tiangRate){ // 1/5 chance of tiang when user lose
+                if(Math.random() < finalTiangRate){ // 1/5 chance of tiang when user lose
                     targetIndex = Math.random() < 0.5 ? randomIndex1 : randomIndex2;
                 }
             }
