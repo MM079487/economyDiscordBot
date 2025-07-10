@@ -82,12 +82,18 @@ module.exports = new ApplicationCommand({
                 targetIndex = randomIndex1 + 1 + Math.floor(Math.random() * (randomIndex2 - randomIndex1 - 1));
             }else{
                 let outOfRange;
-
+                let tiangRate = (1-finalWinRate) / 5  // 1/5 of the lose rate
+                const finalTiangRate = Math.round(tiangRate * 100) / 100
+                
                 //generate random index until it is out of range
                 do {
                     outOfRange = Math.floor(Math.random() * listOfCards.length)
-                } while (outOfRange > randomIndex1 && outOfRange < randomIndex2)
+                } while (outOfRange >= randomIndex1 && outOfRange <= randomIndex2);
                 targetIndex = outOfRange
+                
+                if(Math.random() < tiangRate){ // 1/5 chance of tiang when user lose
+                    targetIndex = Math.random() < 0.5 ? randomIndex1 : randomIndex2;
+                }
             }
             
 
