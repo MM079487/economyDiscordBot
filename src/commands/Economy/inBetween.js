@@ -26,17 +26,18 @@ module.exports = new ApplicationCommand({
      * @param {ChatInputCommandInteraction} interaction 
      */
     run: async (client, interaction) => {
-        await interaction.deferReply();
         try {
             const betAmountInput = interaction.options.getInteger("bet-amount")
             const currentUserProfile = await fetchUserProfile(interaction.user.id)
 
-            if(betAmountInput > currentUserProfile.balance) return await interaction.editReply({
-                content:"你身上没有这么多钱"
+            if(betAmountInput > currentUserProfile.balance) return await interaction.reply({
+                content:"你身上没有这么多钱",
+                ephemeral: true
             })
 
-            if(betAmountInput < 10) return await interaction.editReply({
-                content:"最少$10一次"
+            if(betAmountInput < 10) return await interaction.reply({
+                content:"最少$10一次",
+                ephemeral: true
             })
 
             const betAmountDouble = betAmountInput*2
@@ -97,7 +98,7 @@ module.exports = new ApplicationCommand({
                 .setDescription(`# |${listOfCards[randomIndex1]}| - |?|\n# 你得到：?`)
                 .setFooter({ text: `-$${betAmountInput.toLocaleString("en-US")}` })
 
-            await interaction.editReply({
+            await interaction.reply({
                 embeds: [embed]
             })
 
@@ -161,7 +162,7 @@ module.exports = new ApplicationCommand({
 
 
         } catch (err) {
-            await interaction.editReply({
+            await interaction.reply({
                 content: 'Something went wrong.',
                 files: [
                     new AttachmentBuilder(Buffer.from(`${err}`, 'utf-8'), { name: 'output.ts' })
