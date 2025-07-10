@@ -97,7 +97,7 @@ module.exports = new ApplicationCommand({
                 }
             }
 
-
+            console.log(randomIndex1, randomIndex2, targetIndex)
 
             const embed = new EmbedBuilder()
                 .setTitle(`射龙门 (今日胜率: ${finalWinRate * 100}%)`)
@@ -108,16 +108,6 @@ module.exports = new ApplicationCommand({
             await interaction.reply({
                 embeds: [embed]
             })
-
-            // setTimeout(async () => {
-            //     embed
-            //         .setDescription(`# |${listOfCards[randomIndex1]}| - |${listOfCards[randomIndex2]}|\n# 你得到：?` )
-
-            //     await interaction.editReply({
-            //         embeds: [embed]
-            //     })
-
-            // }, 1500);
 
             setTimeout(async () => {
                 try {
