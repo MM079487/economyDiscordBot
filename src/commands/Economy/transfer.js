@@ -70,7 +70,7 @@ module.exports = new ApplicationCommand({
                  { session }
             )
 
-            await userProfile.findOneAndUpdate({ _id: currentUserProfile._id },
+            await userProfile.updateOne({ _id: currentUserProfile._id },
                  { $inc : { balance: -targetAmount } },
                  { session }
             )
