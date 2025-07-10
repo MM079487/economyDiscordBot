@@ -56,7 +56,6 @@ module.exports = new ApplicationCommand({
 
                 //while two number is not suitable then regenerate
             } while (randomIndex1 == randomIndex2 || (randomIndex2 - randomIndex1) < 3);
-            console.log("ranIndx1&2 gen")
 
             let targetIndex;
 
@@ -78,32 +77,32 @@ module.exports = new ApplicationCommand({
             const randomWinRate = minWinRate + seededRandom(seed) * (maxWinRate - minWinRate);
 
             const finalWinRate = Math.round(randomWinRate * 100) / 100; //round off to 2 decimal places
-            console.log("Win rate gen", finalWinRate)
 
             //random winning chance
             if (Math.random() < finalWinRate) {
-                console.log("WIN")
                 targetIndex = randomIndex1 + 1 + Math.floor(Math.random() * (randomIndex2 - randomIndex1 - 1));
             } else {
                 let outOfRange;
+
                 let tiangRate = 6 / 50  // 6 out of 50 cards to tiang
                 const finalTiangRate = Math.round(tiangRate * 100) / 100
-                console.log("LOSE")
 
                 //generate random index until it is out of range
-                do {
-                    outOfRange = Math.floor(Math.random() * listOfCards.length)
-                } while (outOfRange >= randomIndex1 && outOfRange <= randomIndex2);
+                const validIndices = [];
+                for (let i = 0; i < listOfCards.length; i++) {
+                    if (i < randomIndex1 || i > randomIndex2) {
+                        validIndices.push(i);
+                    }
+                }
+                outOfRange = validIndices[Math.floor(Math.random() * validIndices.length)];
+
+
                 targetIndex = outOfRange
-                console.log("OUT OF RANGE GEN")
 
                 if (Math.random() < finalTiangRate) {
-                    console.log("TIANG")
                     targetIndex = Math.random() < 0.5 ? randomIndex1 : randomIndex2;
                 }
             }
-
-            console.log(randomIndex1, randomIndex2, targetIndex)
 
             const embed = new EmbedBuilder()
                 .setTitle(`射龙门 (今日胜率: ${finalWinRate * 100}%)`)
