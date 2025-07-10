@@ -10,6 +10,14 @@ module.exports = new ApplicationCommand({
         name: 'leaderboard',
         description: '查看排行榜',
         type: 1,
+        options: [
+            {
+                name: 'descending',
+                description: '要负排名？',
+                type: ApplicationCommandOptionType.Boolean,
+                required: false
+            }
+        ]
     },
     options: {
         cooldown: 1000
@@ -21,20 +29,27 @@ module.exports = new ApplicationCommand({
      */
     run: async (client, interaction) => {
         await interaction.deferReply();
+        const descendingInput = interaction.options.getBoolean("descending")
 
         try {
+            let users;
 
-            const users = await userProfile.find().sort({ balance: -1 }).limit(10)
+            users = await userProfile.find().sort({ balance: -1 }).limit(10)
+            
+            if(descendingInput){
+                users = await userProfile.find().sort({ balance: 1 }).limit(10)
+            }
 
-            const text = users.map((user, index) => `${index+1}. <@${user.userId}> - $${user.balance.toLocaleString("en-US")}`).join("\n")
+
+            const text = users.map((user, index) => `${index + 1}. <@${user.userId}> - $${user.balance.toLocaleString("en-US")}`).join("\n")
 
             const embed = new EmbedBuilder()
-            .setTitle("赌鬼排行榜")
-            .setColor("White")
-            .setDescription(text)
+                .setTitle("赌鬼排行榜")
+                .setColor("White")
+                .setDescription(text)
 
             interaction.editReply({
-                embeds:[embed]
+                embeds: [embed]
             })
 
         } catch (err) {
