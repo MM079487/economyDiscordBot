@@ -28,7 +28,6 @@ module.exports = new ApplicationCommand({
      * @param {ChatInputCommandInteraction} interaction 
      */
     run: async (client, interaction) => {
-        await interaction.deferReply();
         const descendingInput = interaction.options.getBoolean("descending")
 
         try {
@@ -48,12 +47,12 @@ module.exports = new ApplicationCommand({
                 .setColor("White")
                 .setDescription(text)
 
-            interaction.editReply({
+            interaction.reply({
                 embeds: [embed]
             })
 
         } catch (err) {
-            await interaction.editReply({
+            await interaction.reply({
                 content: 'Something went wrong.',
                 files: [
                     new AttachmentBuilder(Buffer.from(`${err}`, 'utf-8'), { name: 'output.ts' })
