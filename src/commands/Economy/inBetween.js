@@ -56,6 +56,7 @@ module.exports = new ApplicationCommand({
 
                 //while two number is not suitable then regenerate
             } while (randomIndex1 == randomIndex2 || (randomIndex2 - randomIndex1) < 3);
+            console.log("ranIndx1&2 gen")
 
             let targetIndex;
 
@@ -80,6 +81,7 @@ module.exports = new ApplicationCommand({
 
             //random winning chance
             if (Math.random() < finalWinRate) {
+                console.log("WIN")
                 targetIndex = randomIndex1 + 1 + Math.floor(Math.random() * (randomIndex2 - randomIndex1 - 1));
             } else {
                 let outOfRange;
@@ -91,8 +93,10 @@ module.exports = new ApplicationCommand({
                     outOfRange = Math.floor(Math.random() * listOfCards.length)
                 } while (outOfRange >= randomIndex1 && outOfRange <= randomIndex2);
                 targetIndex = outOfRange
+                console.log("LOSE")
 
                 if (Math.random() < finalTiangRate) {
+                    console.log("TIANG")
                     targetIndex = Math.random() < 0.5 ? randomIndex1 : randomIndex2;
                 }
             }
