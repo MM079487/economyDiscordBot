@@ -175,8 +175,6 @@ module.exports = new ApplicationCommand({
 
         } catch (err) {
             console.log(err)
-            await session.abortTransaction();
-            await session.endSession();
         };
     }
 }).toJSON();
