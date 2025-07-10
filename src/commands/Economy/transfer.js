@@ -77,7 +77,7 @@ module.exports = new ApplicationCommand({
 
 
         } catch (err) {
-            await interaction.reply({
+            await interaction.editReply({
                 content: 'Something went wrong.',
                 files: [
                     new AttachmentBuilder(Buffer.from(`${err}`, 'utf-8'), { name: 'output.ts' })
