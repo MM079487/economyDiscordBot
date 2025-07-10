@@ -70,8 +70,8 @@ module.exports = new ApplicationCommand({
                 return x - Math.floor(x); // fractional part, always [0, 1)
             }
 
-            const minWinRate = 0.20
-            const maxWinRate = 0.70
+            const minWinRate = 0.30
+            const maxWinRate = 0.80
 
             const randomWinRate = minWinRate + seededRandom(seed) * (maxWinRate - minWinRate);
 
