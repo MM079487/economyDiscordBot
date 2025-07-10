@@ -78,6 +78,7 @@ module.exports = new ApplicationCommand({
             const randomWinRate = minWinRate + seededRandom(seed) * (maxWinRate - minWinRate);
 
             const finalWinRate = Math.round(randomWinRate * 100) / 100; //round off to 2 decimal places
+            console.log("Win rate gen")
 
             //random winning chance
             if (Math.random() < finalWinRate) {
