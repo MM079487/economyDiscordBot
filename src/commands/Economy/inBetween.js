@@ -76,7 +76,9 @@ module.exports = new ApplicationCommand({
 
             const randomWinRate = minWinRate + seededRandom(seed) * (maxWinRate - minWinRate);
 
-            const finalWinRate = Math.round(randomWinRate * 100) / 100; //round off to 2 decimal places
+            // const finalWinRate = Math.round(randomWinRate * 100) / 100; //round off to 2 decimal places
+
+            const finalWinRate = 0.7
 
             //random winning chance
             if (Math.random() < finalWinRate) {
@@ -114,60 +116,58 @@ module.exports = new ApplicationCommand({
                 embeds: [embed]
             })
 
-            setTimeout(async () => {
-                try {
-                    //before all action, deduct bet amount from user
-                    let userBalanceAfterBet = currentUserProfile.balance - betAmountInput
+            try {
+                //before all action, deduct bet amount from user
+                let userBalanceAfterBet = currentUserProfile.balance - betAmountInput
 
-                    const session = await userProfile.startSession()
-                    session.startTransaction()
+                const session = await userProfile.startSession()
+                session.startTransaction()
 
-                    //if user win the bet
-                    if (targetIndex > randomIndex1 && targetIndex < randomIndex2) {
-                        embed
-                            .setFields({ name: "Goal", value: "⚽" })
-                            .setColor("Gold")
-                            .addFields({ name: " ", value: `-$${betAmountInput.toLocaleString("en-US")}\n+$${betAmountDouble.toLocaleString("en-US")}\n----------\n$${betAmountInput.toLocaleString("en-US")}` })
-                            .setFooter({ text: `余额: $${(userBalanceAfterBet + betAmountDouble).toLocaleString("en-US")}` })
+                //if user win the bet
+                if (targetIndex > randomIndex1 && targetIndex < randomIndex2) {
+                    embed
+                        .setFields({ name: "Goal", value: "⚽" })
+                        .setColor("Gold")
+                        .addFields({ name: " ", value: `-$${betAmountInput.toLocaleString("en-US")}\n+$${betAmountDouble.toLocaleString("en-US")}\n----------\n$${betAmountInput.toLocaleString("en-US")}` })
+                        .setFooter({ text: `余额: $${(userBalanceAfterBet + betAmountDouble).toLocaleString("en-US")}` })
 
-                        await userProfile.updateOne({ _id: currentUserProfile._id }, { $inc: { balance: betAmountInput } }, { session })
+                    await userProfile.updateOne({ _id: currentUserProfile._id }, { $inc: { balance: betAmountInput } }, { session })
 
-                        //else if user unfortunately get the exact number
-                    } else if (targetIndex == randomIndex1 || targetIndex == randomIndex2) {
-                        embed
-                            .setFields({ name: "撞tiang", value: "💈" })
-                            .setColor("LuminousVividPink")
-                            .addFields({ name: " ", value: `-$${betAmountInput.toLocaleString("en-US")}\n-$${betAmountInput.toLocaleString("en-US")}\n----------\n-$${betAmountDouble.toLocaleString("en-US")}` })
-                            .setFooter({ text: `余额: $${(userBalanceAfterBet - betAmountInput).toLocaleString("en-US")}` })
+                    //else if user unfortunately get the exact number
+                } else if (targetIndex == randomIndex1 || targetIndex == randomIndex2) {
+                    embed
+                        .setFields({ name: "撞tiang", value: "💈" })
+                        .setColor("LuminousVividPink")
+                        .addFields({ name: " ", value: `-$${betAmountInput.toLocaleString("en-US")}\n-$${betAmountInput.toLocaleString("en-US")}\n----------\n-$${betAmountDouble.toLocaleString("en-US")}` })
+                        .setFooter({ text: `余额: $${(userBalanceAfterBet - betAmountInput).toLocaleString("en-US")}` })
 
-                        await userProfile.updateOne({ _id: currentUserProfile._id }, { $inc: { balance: -betAmountDouble } }, { session })
+                    await userProfile.updateOne({ _id: currentUserProfile._id }, { $inc: { balance: -betAmountDouble } }, { session })
 
-                        //else user lose the bet
-                    } else {
-                        embed
-                            .setFields({ name: "Out", value: "⛔" })
-                            .setColor("DarkVividPink")
-                            .addFields({ name: " ", value: `-$${betAmountInput.toLocaleString("en-US")}\n+$0\n----------\n-$${betAmountInput.toLocaleString("en-US")}` })
-                            .setFooter({ text: `余额: $${(userBalanceAfterBet).toLocaleString("en-US")}` })
+                    //else user lose the bet
+                } else {
+                    embed
+                        .setFields({ name: "Out", value: "⛔" })
+                        .setColor("DarkVividPink")
+                        .addFields({ name: " ", value: `-$${betAmountInput.toLocaleString("en-US")}\n+$0\n----------\n-$${betAmountInput.toLocaleString("en-US")}` })
+                        .setFooter({ text: `余额: $${(userBalanceAfterBet).toLocaleString("en-US")}` })
 
-                        await userProfile.updateOne({ _id: currentUserProfile._id }, { $inc: { balance: -betAmountInput } }, { session })
-                    }
-
-                    await session.commitTransaction()
-                    await session.endSession()
-
-                    embed.setDescription(`# |${listOfCards[randomIndex1]}| - |${listOfCards[randomIndex2]}|\n# 你得到：${listOfCards[targetIndex]}`)
-
-                    await interaction.editReply({
-                        embeds: [embed]
-                    })
-
-                } catch (err) {
-                    error(err)
-                    await session.abortTransaction();
-                    await session.endSession();
+                    await userProfile.updateOne({ _id: currentUserProfile._id }, { $inc: { balance: -betAmountInput } }, { session })
                 }
-            }, 1500);
+
+                await session.commitTransaction()
+                await session.endSession()
+
+                embed.setDescription(`# |${listOfCards[randomIndex1]}| - |${listOfCards[randomIndex2]}|\n# 你得到：${listOfCards[targetIndex]}`)
+
+                await interaction.editReply({
+                    embeds: [embed]
+                })
+
+            } catch (err) {
+                error(err)
+                await session.abortTransaction();
+                await session.endSession();
+            }
 
 
 
