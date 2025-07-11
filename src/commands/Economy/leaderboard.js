@@ -54,6 +54,9 @@ module.exports = new ApplicationCommand({
             for (const k in matrix)
                 if (Math.abs(Number(n)) >= matrix[k])
                     return (Number(n) / matrix[k]).toFixed(2) + k;
+
+            // Handle 0 explicitly
+            return "0";
         };
 
         try {
