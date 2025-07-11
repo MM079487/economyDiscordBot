@@ -16,6 +16,12 @@ module.exports = new ApplicationCommand({
                 description: '要负排名？',
                 type: ApplicationCommandOptionType.Boolean,
                 required: false
+            },
+            {
+                name: 'full-number',
+                description: '要负显示完整数目？',
+                type: ApplicationCommandOptionType.Boolean,
+                required: false 
             }
         ]
     },
@@ -29,18 +35,41 @@ module.exports = new ApplicationCommand({
      */
     run: async (client, interaction) => {
         const descendingInput = interaction.options.getBoolean("descending")
+        const fullNumberInput = interaction.options.getBoolean("full-number")
+
+        function convert(n) {
+            const matrix = {
+                "OC": 1.0e+27,
+                "SP": 1.0e+24,
+                "SX": 1.0e+21,
+                "QN": 1.0e+18,
+                "QD": 1.0e+15,
+                "T": 1.0e+12,
+                "B": 1.0e+9,
+                "M": 1.0e+6,
+                "K": 1.0e+3,
+                "": 1.0e+0
+            };
+            // Loop through matrix and return formatted value
+            for (const k in matrix)
+                if (Math.abs(Number(n)) >= matrix[k])
+                    return (Number(n) / matrix[k]).toFixed(2) + k;
+        };
 
         try {
-            let users;
+            let users, text;
 
             users = await userProfile.find().sort({ balance: -1 }).limit(10)
-            
-            if(descendingInput){
+            text = users.map((user, index) => `${index + 1}. <@${user.userId}> - $${convert(user.balance)}`).join("\n")
+
+            if (descendingInput) {
                 users = await userProfile.find().sort({ balance: 1 }).limit(10)
             }
 
+            if(fullNumberInput){   
+                text = users.map((user, index) => `${index + 1}. <@${user.userId}> - $${user.balance.toLocaleString("en-US")}`).join("\n")
+            }
 
-            const text = users.map((user, index) => `${index + 1}. <@${user.userId}> - $${user.balance.toLocaleString("en-US")}`).join("\n")
 
             const embed = new EmbedBuilder()
                 .setTitle("赌鬼排行榜")
