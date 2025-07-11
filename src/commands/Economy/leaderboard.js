@@ -21,7 +21,7 @@ module.exports = new ApplicationCommand({
                 name: 'full-number',
                 description: '要负显示完整数目？',
                 type: ApplicationCommandOptionType.Boolean,
-                required: false 
+                required: false
             }
         ]
     },
@@ -34,8 +34,8 @@ module.exports = new ApplicationCommand({
      * @param {ChatInputCommandInteraction} interaction 
      */
     run: async (client, interaction) => {
-        const descendingInput = interaction.options.getBoolean("descending")
-        const fullNumberInput = interaction.options.getBoolean("full-number")
+        const descendingInput = interaction.options.getBoolean("descending") ?? false;
+        const fullNumberInput = interaction.options.getBoolean("full-number") ?? false;
 
         function convert(n) {
             const matrix = {
@@ -57,19 +57,14 @@ module.exports = new ApplicationCommand({
         };
 
         try {
-            let users, text;
+            const users = await userProfile.find()
+                .sort({ balance: descendingInput ? 1 : -1 })
+                .limit(10);
 
-            users = await userProfile.find().sort({ balance: -1 }).limit(10)
-            text = users.map((user, index) => `${index + 1}. <@${user.userId}> - $${convert(user.balance)}`).join("\n")
-
-            if (descendingInput) {
-                users = await userProfile.find().sort({ balance: 1 }).limit(10)
-            }
-
-            if(fullNumberInput){   
-                text = users.map((user, index) => `${index + 1}. <@${user.userId}> - $${user.balance.toLocaleString("en-US")}`).join("\n")
-            }
-
+            const text = users.map((user, index) => {
+                const balance = fullNumberInput ? user.balance.toLocaleString("en-US") : convert(user.balance);
+                return `${index + 1}. <@${user.userId}> - $${balance}`;
+            }).join("\n");
 
             const embed = new EmbedBuilder()
                 .setTitle("赌鬼排行榜")
