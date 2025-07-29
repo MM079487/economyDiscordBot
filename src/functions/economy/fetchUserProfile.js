@@ -21,4 +21,4 @@ async function fetchUserProfile(userId) {
     } else return profileFound;
 }
 
-module.exports = fetchUserProfile 
+module.exports = fetchUserProfile

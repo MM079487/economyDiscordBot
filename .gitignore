@@ -2,6 +2,7 @@ node_modules
 package-lock.json
 terminal.log
 /backup
+/~cardInsertTools
 
 # DO NOT REMOVE THESE FOR SECURITY
 .env
