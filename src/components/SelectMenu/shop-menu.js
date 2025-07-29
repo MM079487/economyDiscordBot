@@ -55,6 +55,8 @@ module.exports = new Component({
             } else {//else user is a first time buyer
                 penaltyPrice = Number(priceOfSelectedPack);
             }
+        }else{
+            penaltyPrice = Number(priceOfSelectedPack);
         }
 
         if (userBalance < penaltyPrice) return interaction.update({

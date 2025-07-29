@@ -31,15 +31,19 @@ module.exports = new ApplicationCommand({
                     const targetPack = user?.packInventory?.find(pack => pack.season === seasonNum);
 
                     let penaltyPrice;
-                    if (targetPack && targetPack.quantity) {
+                    if (await targetPack && await targetPack.quantity) {
                         if (await user.dailyPackUsage >= 1) {
-                            penaltyPrice = Number(data.packPrice) ** Number(user.dailyPackUsage);
+                            penaltyPrice = Number(await data.packPrice) ** Number(await user.dailyPackUsage);
                         }else{
-                            penaltyPrice = Number(data.packPrice);
+                            penaltyPrice = Number(await data.packPrice);
                         }
+                    }else{
+                        penaltyPrice = Number(await data.packPrice);
                     }
 
-                    return `${i + 1}. (第 ${data.season} 赛季) ***${data.packTitle}*** __内含 ${data.cardsPerPack} 张__ \`$${penaltyPrice.toLocaleString()}\``;
+                    await console.log(penaltyPrice, await targetPack)
+
+                    return await `${i + 1}. (第 ${data.season} 赛季) ***${data.packTitle}*** __内含 ${data.cardsPerPack} 张__ \`$${penaltyPrice.toLocaleString("en-US")}\``;
                 })
             )
 
@@ -76,6 +80,7 @@ module.exports = new ApplicationCommand({
                     new AttachmentBuilder(Buffer.from(`${err}`, 'utf-8'), { name: 'output.ts' })
                 ]
             });
+            console.log(err)
         };
     }
 }).toJSON();
