@@ -33,7 +33,9 @@ module.exports = new Event({
                 { _id: profileFound._id },
                 { 
                     balance: await profileFound.balance + dailyRewardMoney ,
-                    lastDailyDate: new Date()
+                    lastDailyDate: new Date(),
+                    dailyPackUsage: 0
+                    
                 }
             )
             const embed = new EmbedBuilder()

@@ -18,25 +18,6 @@ module.exports = new Component({
         const selectedUserProfile = await fetchUserProfile(userId);
         const embed = new EmbedBuilder()
 
-        //give daily reward
-        const userLastDailyDate = await new Date(selectedUserProfile.lastDailyDate)
-        const currentDate = new Date()
-
-
-
-        //if user last daily is in the past
-        if (userLastDailyDate.toLocaleDateString() !== currentDate.toLocaleDateString()) {
-            //clear dailyPackUsage
-            await userProfile.updateOne(
-                {
-                    userId
-                },
-                {
-                    $set: { dailyPackUsage: 0 }
-                }
-            )
-        }
-
         const selectedOption = interaction.values[0];
 
         const packOfSelectedOption = await cardPack.findOne({ season: selectedOption });
