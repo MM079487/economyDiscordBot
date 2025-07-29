@@ -28,20 +28,14 @@ module.exports = new ApplicationCommand({
                 cardPacksList.map(async (data, i) => {
                     const seasonNum = await data.season
                     const user = await userProfile.findOne({ userId: interaction.user.id });
-                    const targetPack = user?.packInventory?.find(pack => pack.season === seasonNum);
+                    // const targetPack = user?.packInventory?.find(pack => pack.season === seasonNum);
 
                     let penaltyPrice;
-                    if (await targetPack && await targetPack.quantity) {
-                        if (await user.dailyPackUsage >= 1) {
-                            penaltyPrice = Number(await data.packPrice) ** Number(await user.dailyPackUsage);
-                        }else{
-                            penaltyPrice = Number(await data.packPrice);
-                        }
-                    }else{
+                    if (await user.dailyPackUsage >= 1) {
+                        penaltyPrice = Number(await data.packPrice) ** Number(await user.dailyPackUsage);
+                    } else {
                         penaltyPrice = Number(await data.packPrice);
                     }
-
-                    await console.log(penaltyPrice, await targetPack)
 
                     return await `${i + 1}. (第 ${data.season} 赛季) ***${data.packTitle}*** __内含 ${data.cardsPerPack} 张__ \`$${penaltyPrice.toLocaleString("en-US")}\``;
                 })

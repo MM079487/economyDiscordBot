@@ -46,19 +46,14 @@ module.exports = new Component({
 
         const seasonNum = Number(selectedOption)
         const user = await userProfile.findOne({ userId: userId });
-        const targetPack = user?.packInventory?.find(pack => pack.season === seasonNum); //find if user have the pack
+        // const targetPack = user?.packInventory?.find(pack => pack.season === seasonNum); //find if user have the pack
 
         let penaltyPrice = 0;
-        if (await targetPack && await targetPack.quantity) { //if user have pack and have at least 1
-            if (await user.dailyPackUsage >= 1) { //if user already bought n amount of package
-                penaltyPrice = Number(priceOfSelectedPack) ** Number(user.dailyPackUsage);
-            } else {//else user is a first time buyer
-                penaltyPrice = Number(priceOfSelectedPack);
-            }
-        }else{
+        if (await user.dailyPackUsage >= 1) { //if user already bought n amount of package
+            penaltyPrice = Number(priceOfSelectedPack) ** Number(user.dailyPackUsage);
+        } else {//else user is a first time buyer
             penaltyPrice = Number(priceOfSelectedPack);
         }
-
         if (userBalance < penaltyPrice) return interaction.update({
             content: `账户余额不足，无法购买`,
             embeds: [],
