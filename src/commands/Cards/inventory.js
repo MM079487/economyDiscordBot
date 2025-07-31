@@ -19,7 +19,7 @@ module.exports = new ApplicationCommand({
      */
     run: async (client, interaction) => {
         try {
-            const BASE_URL = "https://animal-gambling.onrender.com/"
+            const BASE_URL = "https://animal-gambling.onrender.com"
             const selectedUserProfile = await fetchUserProfile(interaction.user.id, client)
             const listOfCards = selectedUserProfile.cardInventory
 
