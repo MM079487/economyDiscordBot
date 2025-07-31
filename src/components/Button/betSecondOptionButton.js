@@ -86,7 +86,7 @@ module.exports = new Component({
                     await setBetRoundUser(betRoundId, userId, 2, selected)
 
                     //deduct money
-                    const selectedUserProfile = await fetchUserProfile(userId)
+                    const selectedUserProfile = await fetchUserProfile(userId, client)
                     await userProfile.findOneAndUpdate({ _id: selectedUserProfile._id }, { balance: selectedUserProfile.balance - selected })
 
                     //edit reply

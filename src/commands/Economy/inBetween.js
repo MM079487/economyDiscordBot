@@ -29,7 +29,7 @@ module.exports = new ApplicationCommand({
     run: async (client, interaction) => {
         try {
             const betAmountInput = interaction.options.getInteger("bet-amount")
-            const currentUserProfile = await fetchUserProfile(interaction.user.id)
+            const currentUserProfile = await fetchUserProfile(interaction.user.id, client)
 
             if (betAmountInput > currentUserProfile.balance) return await interaction.reply({
                 content: "你身上没有这么多钱",

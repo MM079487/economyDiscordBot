@@ -49,7 +49,7 @@ module.exports = new ApplicationCommand({
                 ephemeral: true,
             })
 
-            const selectedUserProfile = await fetchUserProfile(targetUser.id)
+            const selectedUserProfile = await fetchUserProfile(targetUser.id, client)
 
             await userProfile.findOneAndUpdate({ _id: selectedUserProfile._id }, { balance: selectedUserProfile.balance - targetAmount})
 

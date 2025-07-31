@@ -15,7 +15,7 @@ module.exports = new Component({
         const userId = interaction.user.id
         const fetchUserProfile = require("../../functions/economy/fetchUserProfile");
         const userProfile = require("../../schemas/userProfile");
-        const selectedUserProfile = await fetchUserProfile(userId);
+        const selectedUserProfile = await fetchUserProfile(userId, client);
         const embed = new EmbedBuilder()
 
         const selectedOption = interaction.values[0];

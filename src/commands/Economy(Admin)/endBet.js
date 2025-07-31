@@ -90,7 +90,7 @@ module.exports = new ApplicationCommand({
             if (loseUsersList.length == 0) {
                 //give all user 2x money
                 winUsersList.forEach(async (winUser) => {
-                    const selectedUserProfile = await fetchUserProfile(winUser.id)
+                    const selectedUserProfile = await fetchUserProfile(winUser.id, client)
                     await userProfile.findOneAndUpdate({ _id: selectedUserProfile._id }, { balance: selectedUserProfile.balance + (winUser.betAmount * 2) })
                 })
 
@@ -149,7 +149,7 @@ module.exports = new ApplicationCommand({
                     //add money to winner collected by losers (equally devided)
                     //add winner's bet money to winner
                     winUsersList.forEach(async (winUser) => {
-                        const selectedUserProfile = await fetchUserProfile(winUser.id)
+                        const selectedUserProfile = await fetchUserProfile(winUser.id, client)
                         let userBetAmountEntry = selectedRound.usersId.find(user => user.userId == winUser.id)
                         await userProfile.findOneAndUpdate({ _id: selectedUserProfile._id }, { balance: selectedUserProfile.balance + userBetAmountEntry.betAmount + (roundedDevidedLoserBetAmount*2) })
                     })

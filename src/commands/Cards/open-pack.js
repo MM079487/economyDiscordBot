@@ -21,7 +21,7 @@ module.exports = new ApplicationCommand({
      */
     run: async (client, interaction) => {
         try {
-            const selectedUserProfile = await fetchUserProfile(interaction.user.id)
+            const selectedUserProfile = await fetchUserProfile(interaction.user.id, client)
             const listOfCardPacks = selectedUserProfile.packInventory
 
             if(listOfCardPacks.length == 0) return interaction.reply({

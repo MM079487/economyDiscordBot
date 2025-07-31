@@ -7,6 +7,8 @@ const userProfileSchema = new Schema({
     balance: { type: Number, default: 0 },
     lastDailyDate: { type: Date, default: new Date()},
     dailyPackUsage: { type: Number, default: 0},
+    username: { type: String },
+    avatarUrl: { type: String },
     packInventory: [
         {
             "packTitle": String,

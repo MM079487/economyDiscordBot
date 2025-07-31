@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <% if (!data) { %>
+        <% return "User Not Found" %>
+    <% } %>
+
+    <div class="userCard">
+        <p class="username"><%= data.username %> 的卡牌收藏</p>
+        <img src="<%= data.avatarUrl %>" alt="pfp" class="pfp">
+    </div>
+
+    <div class="cardsContainer">
+    <% const cardInvArray = data.cardInventory %>
+    <% const grouped = {} %>
+    <% for( let i = 0; i < cardInvArray.length; i++ ) { %>
+        <% const userInventoryCards = cardInvArray[i] %>
+        <%
+            const rarity = userInventoryCards.rarity;
+            if (!grouped[rarity]) grouped[rarity] = [];
+            grouped[rarity].push(userInventoryCards);
+        %>
+    <% } %>
+
+    <div class="common rarityDiv">
+            <p class="title">普通</p>
+            <div class="cards">
+
+                <% if (grouped["common"]) { %>
+                    <% grouped["common"].map(c => { %>
+                        <p class="card">
+                            <a class="overlay">
+                                <a class="text">最新获取日期: <%= c.dateOfAcquire.toLocaleString() %></a>
+                                <a class="quantity">x<%= c.quantity %></a>
+                            </a>
+                            <% const result = cardsList.find(card => card.cardName == c.cardName && card.rarity == c.rarity) %>
+                            <img src=<%= result.imageUrl %> alt=<%= c.quantity %> class="cardImg">
+                        </p>
+                        <% }) %> 
+                <% } %>
+            </div>
+        </div>
+
+        <p class="title">罕见</p>
+        <div class="uncommon rarityDiv">
+            <div class="cards">
+
+                <% if (grouped["uncommon"]) { %>
+                    <% grouped["uncommon"].map(c => { %>
+                        <p class="card">
+                            <a class="overlay">
+                                <a class="text">最新获取日期: <%= c.dateOfAcquire.toLocaleString() %></a>
+                                <a class="quantity">x<%= c.quantity %></a>
+                            </a>
+                            <% const result = cardsList.find(card => card.cardName == c.cardName && card.rarity == c.rarity) %>
+                            <img src=<%= result.imageUrl %> alt=<%= c.quantity %> class="cardImg">
+                        </p>
+                        <% }) %> 
+                    <% } %>
+                </div>
+        </div>
+
+        <p class="title">稀有</p>
+        <div class="rare rarityDiv">
+            <div class="cards">
+                <% if (grouped["rare"]) { %>
+                    <% grouped["rare"].map(c => { %>
+                        <p class="card">
+                            <a class="overlay">
+                                <a class="text">最新获取日期: <%= c.dateOfAcquire.toLocaleString() %></a>
+                                <a class="quantity">x<%= c.quantity %></a>
+                            </a>
+                            <% const result = cardsList.find(card => card.cardName == c.cardName && card.rarity == c.rarity) %>
+                            <img src=<%= result.imageUrl %> alt=<%= c.quantity %> class="cardImg">
+                        </p>
+                        <% }) %> 
+                <% } %>
+            </div>
+        </div>
+
+        <p class="title">精英</p>
+        <div class="super-rare rarityDiv">
+            <div class="cards">
+
+                <% if (grouped["super-rare"]) { %>
+                    <% grouped["super-rare"].map(c => { %>
+                        <p class="card">
+                            <a class="overlay">
+                                <a class="text">最新获取日期: <%= c.dateOfAcquire.toLocaleString() %></a>
+                                <a class="quantity">x<%= c.quantity %></a>
+                            </a>
+                            <% const result = cardsList.find(card => card.cardName == c.cardName && card.rarity == c.rarity) %>
+                            <img src=<%= result.imageUrl %> alt=<%= c.quantity %> class="cardImg">
+                        </p>
+                        <% }) %> 
+                    <% } %>
+                </div>
+            </div>
+
+        <p class="title">传奇</p>
+        <div class="super-super-rare rarityDiv">
+            <div class="cards">
+                
+                <% if (grouped["super-super-rare"]) { %>
+                    <% grouped["super-super-rare"].map(c => { %>
+                        <p class="card">
+                            <a class="overlay">
+                                <a class="text">最新获取日期: <%= c.dateOfAcquire.toLocaleString() %></a>
+                                <a class="quantity">x<%= c.quantity %></a>
+                            </a>
+                            <% const result = cardsList.find(card => card.cardName == c.cardName && card.rarity == c.rarity) %>
+                            <img src=<%= result.imageUrl %> alt=<%= c.quantity %> class="cardImg">
+                        </p>
+                        <% }) %> 
+                    <% } %>
+                </div>
+        </div>
+
+        <p class="title">神话</p>
+        <div class="ultra-rare rarityDiv">
+            <div class="cards">
+
+                <% if (grouped["ultra-rare"]) { %>
+                    <% grouped["ultra-rare"].map(c => { %>
+                        <p class="card">
+                            <a class="overlay">
+                                <a class="text">最新获取日期: <%= c.dateOfAcquire.toLocaleString() %></a>
+                                <a class="quantity">x<%= c.quantity %></a>
+                            </a>
+                            <% const result = cardsList.find(card => card.cardName == c.cardName && card.rarity == c.rarity) %>
+                            <img src=<%= result.imageUrl %> alt=<%= c.quantity %> class="cardImg">
+                        </p>
+                        <% }) %> 
+                    <% } %>
+                </div>
+        </div>
+
+        <p class="title">终焉</p>
+        <div class="legendary-rare rarityDiv">
+            <div class="cards">
+
+                <% if (grouped["legendary-rare"]) { %>
+                    <% grouped["legendary-rare"].map(c => { %>
+                        <p class="card">
+                            <a class="overlay">
+                                <a class="text">最新获取日期: <%= c.dateOfAcquire.toLocaleString() %></a>
+                                <a class="quantity">x<%= c.quantity %></a>
+                            </a>
+                            <% const result = cardsList.find(card => card.cardName == c.cardName && card.rarity == c.rarity) %>
+                            <img src=<%= result.imageUrl %> alt=<%= c.quantity %> class="cardImg">
+                        </p>
+                        <% }) %> 
+                    <% } %>
+                </div>
+        </div>
+
+        <p class="title">典藏</p>
+        <div class="promo-rare rarityDiv">
+            <div class="cards">
+
+                <% if (grouped["promo-rare"]) { %>
+                    <% grouped["promo-rare"].map(c => { %>
+                        <p class="card">
+                            <a class="overlay">
+                                <a class="text">最新获取日期: <%= c.dateOfAcquire.toLocaleString() %></a>
+                                <a class="quantity">x<%= c.quantity %></a>
+                            </a>
+                            <% const result = cardsList.find(card => card.cardName == c.cardName && card.rarity == c.rarity) %>
+                            <img src=<%= result.imageUrl %> alt=<%= c.quantity %> class="cardImg">
+                        </p>
+                        <% }) %> 
+                    <% } %>
+                </div>
+        </div>
+
+    </div>
+
+</body>
+<style>
+    * {
+        padding: 0;
+        margin: 0;
+    }
+
+    html {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #352F44;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        gap: 5px;
+        text-align: center;
+        padding-left: 30px;
+        padding-right: 30px;
+        margin-bottom: 50px;
+    }
+    
+    .card {
+        position: relative;
+        display: block;
+        transition: .3s ease;
+        margin: 5px;
+    }
+
+    .overlay {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 100%;
+        width: 100%;
+        z-index: 1;
+        transition: .3s ease;
+        background-color: #352F44;
+        opacity: 0;
+    }
+
+    .text {
+        color: #FAF0E6;
+    }
+
+    .quantity {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        -webkit-transform: translate(-50%, -50%);
+        -ms-transform: translate(-50%, -50%);
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: #FAF0E6;
+        opacity: 0;
+        transition: .3s ease;
+        z-index: 2;
+    }
+    
+    .card:hover{
+        z-index: 1;
+        transform: scale(1.5);
+        opacity: 1;
+
+    }
+    .card:hover .quantity{
+        z-index: 1;
+        opacity: 1;
+    }
+
+    .card:hover .overlay{
+        z-index: 1;
+        opacity: .9;
+    }
+    
+    
+    .title {
+        background-color: #B9B4C7;
+        color: #352F44;
+        font-weight: bolder;
+        text-align: center;
+        font-size: 50px;
+        margin-bottom: 10px;
+    }
+
+    .cardImg {
+        width: 150px;
+    }
+
+    .userCard {
+        background-color: #5C5470;
+        text-align: center;
+        margin: 10px;
+        color: #FAF0E6;
+    }
+
+    .username {
+        width: 100%;
+        font-size: 30px;
+        font-weight: bolder;
+
+    }
+
+    .pfp {
+        border-radius: 50%
+    }
+
+    @media only screen and (max-width: 1600px) {
+        .cards {
+            grid-template-columns: repeat(6, 2fr);
+        }
+    }
+
+    @media only screen and (max-width: 1000px) {
+        .cards {
+            grid-template-columns: repeat(3, 2fr);
+        }
+    }
+
+    @media only screen and (max-width: 500px) {
+
+        .cards {
+            grid-template-columns: repeat(2, 2fr);
+        }
+
+        .text {
+            font-size: 15px;
+        }
+    }
+
+
+</style>
+</html>

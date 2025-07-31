@@ -41,8 +41,8 @@ module.exports = new ApplicationCommand({
         
         
         try {
-            const currentUserProfile = await fetchUserProfile(interaction.user.id)
-            const selectedUserProfile = await fetchUserProfile(targetUser.id)
+            const currentUserProfile = await fetchUserProfile(interaction.user.id, client)
+            const selectedUserProfile = await fetchUserProfile(targetUser.id, client)
             
             if(targetUser.bot) return interaction.reply({
                 content:"你不能转账给bot，他们不会赌博",

@@ -1,9 +1,7 @@
 const { ChatInputCommandInteraction, ApplicationCommandOptionType, AttachmentBuilder, EmbedBuilder } = require("discord.js");
 const DiscordBot = require("../../client/DiscordBot");
 const ApplicationCommand = require("../../structure/ApplicationCommand");
-const cardPack = require("../../schemas/cardPack");
 const fetchUserProfile = require("../../functions/economy/fetchUserProfile");
-const userProfile = require("../../schemas/userProfile");
 
 module.exports = new ApplicationCommand({
     command: {
@@ -21,7 +19,8 @@ module.exports = new ApplicationCommand({
      */
     run: async (client, interaction) => {
         try {
-            const selectedUserProfile = await fetchUserProfile(interaction.user.id)
+            const BASE_URL = "https://animal-gambling.onrender.com/"
+            const selectedUserProfile = await fetchUserProfile(interaction.user.id, client)
             const listOfCards = selectedUserProfile.cardInventory
 
             const embed = new EmbedBuilder()
@@ -92,6 +91,7 @@ module.exports = new ApplicationCommand({
 
             embed.setFields(...sortedFields)
             embed.setFooter({ text: `共收集了 ${listOfCards.length} 种卡牌` })
+            .setURL(`${BASE_URL}/user/${interaction.user.id}`)
 
             await interaction.reply({
                 embeds: [embed],
