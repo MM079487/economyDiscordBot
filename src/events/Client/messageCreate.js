@@ -11,7 +11,7 @@ module.exports = new Event({
         if (message.author.bot) return false
 
         const moneyPerMessage = 10
-        const profileFound = await fetchUserProfile(message.author.id, client)
+        const profileFound = await fetchUserProfile(message.author.id, __client__)
 
         // add money to user when 1 message is sent
         await userProfile.findOneAndUpdate(
