@@ -8,6 +8,11 @@ module.exports = new ApplicationCommand({
         name: 'inventory',
         description: '查看背包',
         type: 1,
+        options: [{
+            name: "target",
+            description: "选择用户",
+            type: ApplicationCommandOptionType.User
+        }]
     },
     options: {
         botOwner: false
@@ -19,17 +24,18 @@ module.exports = new ApplicationCommand({
      */
     run: async (client, interaction) => {
         try {
+            const selectecUser = interaction.options.getUser("target") || interaction.user;
             const BASE_URL = "https://animal-gambling.onrender.com"
-            const selectedUserProfile = await fetchUserProfile(interaction.user.id, client)
+            const selectedUserProfile = await fetchUserProfile(selectecUser.id, client)
             const listOfCards = selectedUserProfile.cardInventory
 
             const embed = new EmbedBuilder()
                 .setTitle("你的卡牌收藏")
                 .setColor("Aqua")
-                .setThumbnail(interaction.user.displayAvatarURL())
+                .setThumbnail(selectecUser.displayAvatarURL())
 
             if (listOfCards.length == 0) return interaction.reply({
-                content: "你没有任何卡牌",
+                content: "没有任何卡牌",
                 ephemeral: true
             })
 
@@ -91,7 +97,7 @@ module.exports = new ApplicationCommand({
 
             embed.setFields(...sortedFields)
             embed.setFooter({ text: `共收集了 ${listOfCards.length} 种卡牌` })
-            .setURL(`${BASE_URL}/user/${interaction.user.id}`)
+            .setURL(`${BASE_URL}/user/${selectecUser.id}`)
 
             await interaction.reply({
                 embeds: [embed],
