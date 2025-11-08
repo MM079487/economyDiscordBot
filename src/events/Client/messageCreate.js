@@ -2,13 +2,24 @@ const { success, info, error } = require("../../utils/Console");
 const Event = require("../../structure/Event");
 const userProfile = require("../../schemas/userProfile");
 const fetchUserProfile = require("../../functions/economy/fetchUserProfile");
-const { EmbedBuilder } = require("discord.js");
+const { EmbedBuilder, ChannelType } = require("discord.js");
 
 module.exports = new Event({
     event: 'messageCreate',
     once: false,
     run: async (__client__, message) => {
         if (message.author.bot) return false
+        if(message.channel.type == ChannelType.DM){
+
+            let embed = new EmbedBuilder()
+            .setTitle("匿名投稿")
+            .setColor("Random")
+            .setDescription(`${message.content}\n匿名`)
+
+            __client__.guilds.cache.get("974494856099549204").channels.cache.get("1436594189386256425").send({
+                embeds:[embed]
+            })
+        }
 
         const moneyPerMessage = 10
         const profileFound = await fetchUserProfile(message.author.id, __client__)
