@@ -10,15 +10,30 @@ module.exports = new Event({
     run: async (__client__, message) => {
         if (message.author.bot) return false
         if(message.channel.type == ChannelType.DM){
+            const guildId = "974494856099549204"
+            const channelId = "1436594189386256425"
+
+            //test channels:
+            // const guildId = "797265684618543141"
+            // const channelId = "1391630864697397368"
 
             let embed = new EmbedBuilder()
             .setTitle("匿名投稿")
             .setColor("Random")
             .setDescription(`${message.content}\n匿名`)
-
-            __client__.guilds.cache.get("974494856099549204").channels.cache.get("1436594189386256425").send({
-                embeds:[embed]
-            })
+            
+            if(message.attachments.size > 0){
+                __client__.guilds.cache.get(guildId).channels.cache.get(channelId).send({
+                    files: Array.from(message.attachments.values()),
+                    embeds:[embed]
+                })
+            }else{
+                __client__.guilds.cache.get(guildId).channels.cache.get(channelId).send({
+                    embeds:[embed]
+                })
+            }
+            
+            message.reply("已发送")
         }
 
         const moneyPerMessage = 10
