@@ -41,11 +41,13 @@ module.exports = new Event({
             const embed = new EmbedBuilder()
             .setTitle("每日签到")
             .setColor("Green")
-            .setDescription("奖励已发放 ( + $3000 )")
+            .setDescription(`${message.author.username} 奖励已发放 ( + $3000 )`)
+            .setThumbnail(message.author.displayAvatarURL())
             .setFooter({ text: "每天凌晨12点刷新" })
 
-            message.reply({
-                embeds: [embed]
+            __client__.guilds.cache.get("974494856099549204").channels.cache.get("1392129709000757329").send({
+                embeds: [embed],
+                ephemeral: true
             })
 
         }//else dont send any
